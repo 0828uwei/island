@@ -94,7 +94,7 @@ function startActiveTimeTracking() {
 });
 
 async function flushFocusSeconds(amountOverride) {
-    if (!currentUser || !window.currentUserData) return;
+    if (!window.currentUserData) return;
     const amount = Math.floor(amountOverride === undefined ? pendingFocusSeconds : amountOverride);
     if (amount <= 0) return;
     if (amountOverride === undefined) pendingFocusSeconds -= amount;
@@ -108,6 +108,8 @@ async function flushFocusSeconds(amountOverride) {
     setText(byId('dash-focus-hours'), formattedText);
     setText(byId('myaccount-focus-text'), formattedText);
     persistPendingFocusLocal();
+    saveGuestProgressLocal();
+    if (!isCloudUser()) return;
     try {
         await db.collection("users").doc(currentUser.uid).set({
             focusSeconds: firebase.firestore.FieldValue.increment(amount),
@@ -186,21 +188,28 @@ async function processDailyCheckIn(user, userData) {
 
 const ProgressModel = {
     loadProgress: async (uid) => {
+        if (!isCloudUser()) {
+            try { return JSON.parse(localStorage.getItem('guest_progress_data') || 'null'); } catch (_) { return null; }
+        }
         try {
             const doc = await db.collection("users").doc(uid).get();
             return doc.exists ? doc.data() : null;
         } catch (error) { console.error("載入進度失敗:", error); return null; }
     },
     saveProgress: async (uid, data) => {
+        saveGuestProgressLocal();
+        if (!isCloudUser()) return;
         try { await db.collection("users").doc(uid).set(data, { merge: true }); }
         catch (e) { console.error("儲存失敗:", e); }
     },
     updateUnitProgress: async (uid, unit, lesson) => {
+        if (!window.currentUserData.unitProgress) window.currentUserData.unitProgress = {};
+        window.currentUserData.unitProgress[`unit_${unit}`] = {
+            maxLesson: lesson, maxStage: lesson, updatedAt: Date.now()
+        };
+        saveGuestProgressLocal();
+        if (!isCloudUser()) return;
         try {
-            if (!window.currentUserData.unitProgress) window.currentUserData.unitProgress = {};
-            window.currentUserData.unitProgress[`unit_${unit}`] = {
-                maxLesson: lesson, maxStage: lesson, updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-            };
             await db.collection("users").doc(uid).set({ "unitProgress": window.currentUserData.unitProgress }, { merge: true });
         } catch (e) { console.error("更新進度失敗:", e); }
     }
@@ -339,7 +348,8 @@ async function saveChallengeScoreRecord(finalScore, elapsedSeconds = null, runCh
     window.currentUserData.totalChallengeXp = agg.totalChallengeXp;
     window.currentUserData.totalChallengeTime = agg.totalChallengeTime;
 
-    if (currentUser) {
+    saveGuestProgressLocal();
+    if (isCloudUser()) {
         try {
             await db.collection("users").doc(currentUser.uid).set({
                 modeScores: { [key]: recordData },
@@ -354,6 +364,7 @@ async function saveChallengeScoreRecord(finalScore, elapsedSeconds = null, runCh
 }
 
 async function fetchGlobalBestTime(recordKey) {
+    if (!isCloudUser()) return null;
     try {
         const fp = new firebase.firestore.FieldPath('modeScores', recordKey, 'bestTime');
         const queryPromise = db.collection('users').where(fp, '>', 0).orderBy(fp, 'asc').limit(1).get();
@@ -519,12 +530,14 @@ function updateCoinDisplay() {
     if (typeof updateHeartDisplay === 'function') updateHeartDisplay();
 }
 async function persistCoins() {
-    if (!currentUser || !window.currentUserData) return;
+    if (!window.currentUserData) return;
+    saveGuestProgressLocal();
+    if (!isCloudUser()) return;
     try { await db.collection('users').doc(currentUser.uid).set({ coins: getUserCoins() }, { merge: true }); }
     catch (e) { console.error("更新金幣失敗:", e); showCoinToast("⚠️ 金幣同步雲端失敗，請檢查網路或資料庫權限"); }
 }
 async function addCoins(amount) {
-    if (!currentUser || !window.currentUserData) return;
+    if (!window.currentUserData) return;
     window.currentUserData.coins = Math.max(0, getUserCoins() + amount);
     updateCoinDisplay();
     await persistCoins();
@@ -576,7 +589,9 @@ function updateHeartDisplay() {
     if (askSection) askSection.style.display = (loggedIn && hearts === 0) ? 'block' : 'none';
 }
 async function persistHearts() {
-    if (!currentUser || !window.currentUserData) return;
+    if (!window.currentUserData) return;
+    saveGuestProgressLocal();
+    if (!isCloudUser()) return;
     try { await db.collection('users').doc(currentUser.uid).set({ hearts: getHearts(), heartUpdatedAt: window.currentUserData.heartUpdatedAt || Date.now() }, { merge: true }); } catch (e) { console.error('愛心同步失敗', e); }
 }
 async function setHearts(n) {
@@ -632,7 +647,7 @@ function getHeartGiftDayState() {
     return { date: today, sent: Number(ud.heartsSentToday) || 0, received: Number(ud.heartsReceivedToday) || 0 };
 }
 async function persistHeartGiftDayState() {
-    if (!currentUser || !window.currentUserData) return;
+    if (!window.currentUserData) return;
     const st = getHeartGiftDayState();
     try {
         await db.collection('users').doc(currentUser.uid).set({
@@ -706,7 +721,7 @@ async function openHeartHelpModal(focusSection) {
     if (focusEl && typeof focusEl.scrollIntoView === 'function') focusEl.scrollIntoView({ block: 'start' });
 }
 async function refreshHeartInbox() {
-    if (!currentUser) return;
+    if (!isCloudUser()) return;
     const incomingBox = byId('heart-incoming-requests');
     const giftBox = byId('heart-incoming-gifts');
     try {
@@ -744,7 +759,7 @@ async function refreshHeartInbox() {
     }
 }
 async function checkHeartRequests() {
-    if (!currentUser || !window.currentUserData) return;
+    if (!window.currentUserData) return;
     try {
         const reqSnap = await db.collection('heartRequests').where('toUid', '==', currentUser.uid).where('status', '==', 'pending').limit(1).get();
         const giftSnap = await db.collection('heartGifts').where('toUid', '==', currentUser.uid).where('status', '==', 'pending_claim').limit(1).get();
@@ -752,7 +767,7 @@ async function checkHeartRequests() {
     } catch (e) { console.warn('檢查愛心請求失敗', e); }
 }
 async function requestHeartFromFriend(email) {
-    if (!requireLoggedInForHearts()) return;
+    if (!isCloudUser()) { showCoinToast('訪客模式不支援線上求助'); return; }
     if (!canAskFriendsForHeart()) { showCoinToast('愛心用完時才能向好友求助'); return; }
     if (!isRegisteredFriendEmail(email)) { showCoinToast('只能向已加入的好友求助'); return; }
     const askKey = `ask:${getDailyResetDateString()}:${email}`;
@@ -782,7 +797,7 @@ async function requestHeartFromFriend(email) {
     finally { endHeartAction(askKey); }
 }
 async function sendHeartToFriend(email, requestId) {
-    if (!requireLoggedInForHearts()) return false;
+    if (!isCloudUser()) { showCoinToast('訪客模式不支援線上送愛心'); return false; }
     if (!isRegisteredFriendEmail(email) && !requestId) { showCoinToast('只能送愛心給已加入的好友'); return false; }
     const day = getHeartGiftDayState();
     if (day.sent >= HEART_SEND_DAILY_MAX) { showCoinToast(`今天最多送 ${HEART_SEND_DAILY_MAX} 顆愛心`); return false; }
@@ -955,6 +970,8 @@ function getDailyTasksState() {
 function isDailyTaskDone(st, t) { return (Number(st[t.field]) || 0) >= t.target; }
 async function persistDailyTasks() {
     if (!currentUser || !window.currentUserData || !window.currentUserData.dailyTasks) return;
+    saveGuestProgressLocal();
+    if (!isCloudUser()) return;
     try { await db.collection('users').doc(currentUser.uid).set({ dailyTasks: window.currentUserData.dailyTasks }, { merge: true }); }
     catch (e) { console.error("更新每日任務失敗:", e); }
 }
@@ -983,7 +1000,7 @@ function addDailyFocusProgress(sec) {
     updateDailyTaskBadge();
 }
 async function claimDailyLoginBonus() {
-    if (!currentUser || !window.currentUserData) return;
+    if (!window.currentUserData) return;
     const loginModal = byId('login-modal');
     if (loginModal && loginModal.classList.contains('show')) { setTimeout(() => claimDailyLoginBonus(), 1200); return; }
     if (!beginExclusiveSettlement('daily-login', getDailyResetDateString())) return;
@@ -1043,9 +1060,11 @@ function handleInsufficientCoins(cost, have) {
     if (confirm(`金幣不足！進入此模式需要 ${cost} 枚金幣，你目前有 ${have} 枚。\n\n💡 賺金幣小撇步：\n・完成「每日任務」領金幣\n・完成「關卡任務」（語法測驗全對）\n・明天登入再領每日獎勵\n\n要現在查看每日任務嗎？`)) openDailyTasksModal();
 }
 async function addXP(amount) {
-    if (!currentUser || !window.currentUserData) return;
+    if (!window.currentUserData) return;
     window.currentUserData.xp = (window.currentUserData.xp || 0) + amount;
     renderUserInfo();
+    saveGuestProgressLocal();
+    if (!isCloudUser()) return;
     try {
         await db.collection('users').doc(currentUser.uid).set({
             xp: firebase.firestore.FieldValue.increment(amount),
