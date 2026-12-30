@@ -65,7 +65,10 @@
         <div class="custom-modal-card">
             <div style="font-size: 2.2rem; color: var(--duo-blue); margin-bottom: 8px;"><i class="fa-solid fa-graduation-cap"></i></div>
             <h3 style="margin: 0 0 6px 0; font-size: 1.2rem;">登入多語學習系統</h3>
-            <p style="font-size: 0.82rem; color:#6b7280; margin-bottom: 16px;">需為已開通白名單之學員方可登入</p>
+            <p style="font-size: 0.82rem; color:#6b7280; margin-bottom: 12px;">登入即可同步進度，也可直接開始遊玩</p>
+            <button class="btn-3d btn-3d-secondary" id="btn-guest-play" onclick="closeModal('login-modal'); if (typeof renderUserInfo === 'function') renderUserInfo(); if (typeof goToStep === 'function') goToStep('step-level');" style="width:100%; padding:10px; margin-bottom: 12px;">
+                <i class="fa-solid fa-play"></i> 直接以訪客進入遊戲
+            </button>
             
             <button class="btn-google" id="btn-google-login">
                 <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" height="18" alt="Google">
