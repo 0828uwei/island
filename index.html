@@ -4,15 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>優娜多語大冒險</title>
-    <!-- 先建立連線，減少外部圖示 / Firebase / 題庫 API 的等待 -->
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://script.google.com" crossorigin>
-    <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-
-    <!-- FontAwesome 6.4.0 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <!-- 全螢幕「小船航行中...」遮罩 -->
@@ -66,7 +57,7 @@
             <div style="font-size: 2.2rem; color: var(--duo-blue); margin-bottom: 8px;"><i class="fa-solid fa-graduation-cap"></i></div>
             <h3 style="margin: 0 0 6px 0; font-size: 1.2rem;">登入多語學習系統</h3>
             <p style="font-size: 0.82rem; color:#6b7280; margin-bottom: 16px;">需為已開通白名單之學員方可登入</p>
-            
+
             <button class="btn-google" id="btn-google-login">
                 <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" height="18" alt="Google">
                 使用 Google 帳號登入
@@ -93,7 +84,8 @@
             <div id="login-error-msg" style="color: var(--duo-red); font-size: 0.82rem; margin-top: 10px;" class="hidden"></div>
         </div>
     </div>
-<!-- 忘記密碼 Modal -->
+
+    <!-- 忘記密碼 Modal -->
     <div id="modal-forgot-password" class="custom-modal">
         <div class="custom-modal-card">
             <h3 style="margin-top:0; font-size: 1.2rem;"><i class="fa-solid fa-key" style="color: var(--duo-blue);"></i> 忘記密碼</h3>
@@ -112,7 +104,7 @@
             <h3 style="margin-top:0; font-size: 1.2rem;"><i class="fa-solid fa-user-gear" style="color:var(--duo-blue);"></i> 設定學習資訊</h3>
             <p style="font-size: 0.85rem; color: #6b7280; margin-bottom: 8px;">請設定排行榜上顯示的名稱 (2~12字，不可與他人重複)</p>
             <input type="text" id="input-setup-nickname" placeholder="例如：語言小霸王" maxlength="12" />
-            
+
             <p style="font-size: 0.85rem; color: #6b7280; margin: 12px 0 4px; text-align:left;">選擇母語（題意翻譯將以此呈現）</p>
             <select id="select-native-language" onchange="syncMutualExclusiveLangs('setup')">
                 <option value="zh">繁體中文</option>
@@ -164,7 +156,7 @@
             <h3 style="margin: 2px 0 14px 0; color: #1f2937; font-size: 1.2rem; font-weight: 800;">
                 <i class="fa-solid fa-fire" style="color: var(--duo-fire-red);"></i> 學習成就統計
             </h3>
-            
+
             <div style="display: flex; justify-content: space-around; background: #f9fafb; padding: 12px; border-radius: 16px; margin-bottom: 14px; border: 1px solid #e5e7eb;">
                 <div style="flex: 1;">
                     <div style="font-size: 0.75rem; color: #6b7280; font-weight: bold;">打卡天數</div>
@@ -206,7 +198,7 @@
             <div style="font-size: 2.2rem; color: var(--duo-blue); margin-bottom: 6px;"><i class="fa-solid fa-stopwatch"></i></div>
             <h3 style="margin: 0 0 6px 0; font-size: 1.2rem; color: #1e293b;" id="lbl-mode-dialog-title">選擇挑戰模式</h3>
             <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 18px;">請選擇您想進行的挑戰型態與歷史成績：</p>
-            
+
             <div style="display: flex; flex-direction: column; gap: 10px;">
                 <button class="btn-3d btn-3d-blue mode-select-btn" id="btn-mode-choice-practice" onclick="confirmLaunchMode('practice')">
                     <span style="display:flex; align-items:center; gap:8px;"><i class="fa-solid fa-graduation-cap"></i> 練習模式</span>
@@ -240,7 +232,7 @@
             <div style="font-size: 2.2rem; color: #10b981; margin-bottom: 6px;"><i class="fa-solid fa-clone"></i></div>
             <h3 style="margin: 0 0 6px 0; font-size: 1.25rem; color: #1e293b;">挑選單字卡關卡</h3>
             <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 16px;">選擇要獨立複習的階段與關卡：</p>
-            
+
             <div style="text-align: left; margin-bottom: 12px;">
                 <label style="font-size:0.82rem; font-weight:800; color:#475569;">選擇階段：</label>
                 <select id="select-flashcard-unit" onchange="renderFlashcardLessonOptions()" style="margin-top:4px;"></select>
@@ -299,7 +291,8 @@
             </button>
         </div>
     </div>
-<!-- 關卡任務完成提示彈窗 -->
+
+    <!-- 關卡任務完成提示彈窗 -->
     <div id="modal-grammar-complete" class="custom-modal">
         <div class="custom-modal-card" style="padding: 26px 20px;">
             <div style="font-size: 2.6rem; color: var(--duo-purple); margin-bottom: 10px;">
@@ -461,7 +454,7 @@
             </div>
             <h3 style="margin: 0 0 6px 0; font-size: 1.25rem; color: #1e293b;">挑戰玩法指南</h3>
             <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 16px;">點選以下挑戰查看完整玩法規則與步驟：</p>
-            
+
             <div style="display: flex; flex-direction: column; gap: 8px; max-height: 52vh; overflow-y: auto; padding-right: 2px;">
                 <button class="guide-mode-item-btn" onclick="openGuideDetail('grammar', '關卡任務 (語法介紹)')">
                     <span><i class="fa-solid fa-book-open-reader" style="color:#6366f1; width:22px;"></i> 關卡任務</span>
@@ -521,7 +514,7 @@
         <div class="custom-modal-card" style="padding: 24px 20px; z-index: 101;">
             <h2 id="lbl-settlement-title" style="margin: 0 0 4px 0; color: #1e293b; font-size: 1.45rem; font-weight: 900;">🎉 挑戰完成！</h2>
             <p id="lbl-settlement-subtitle" style="font-size: 0.92rem; color: #64748b; font-weight: bold; margin: 0 0 10px 0;">獲得星級榮譽</p>
-            
+
             <div class="settlement-stars-container">
                 <i class="fa-solid fa-star settlement-star" id="settlement-star-1"></i>
                 <i class="fa-solid fa-star settlement-star" id="settlement-star-2" style="font-size: 3.8rem;"></i>
@@ -625,7 +618,7 @@
 
     <!-- 主介面容器 -->
     <div class="shadowing-card">
-        
+
         <!-- 上方狀態列 -->
         <div class="user-meta-bar" id="app-user-meta-bar" style="display: none;">
             <div class="user-meta-item" id="btn-profile-trigger" onclick="openProfileView()">
@@ -698,7 +691,7 @@
                     <button class="btn-back-step" onclick="goToStep('step-level')"><i class="fa-solid fa-arrow-left"></i> 回程度選擇</button>
                     <span id="lbl-lesson-unit" class="top-nav-title-badge" style="color: var(--duo-blue);">冒險地圖</span>
                 </div>
-                
+
                 <div class="stage-pill-selector" id="container-stage-pills"></div>
 
                 <div class="roadmap-container" id="roadmap-main-area">
@@ -706,613 +699,595 @@
                     <div class="roadmap-nodes-container" id="roadmap-nodes-list"></div>
                 </div>
             </div>
-<!-- 步驟 5.5：語法介紹教室 -->
-                <div id="step-grammar" class="step-page">
-                    <div class="top-nav">
-                        <button class="btn-back-step" onclick="goToStep('step-lesson')"><i class="fa-solid fa-arrow-left"></i> 回闖關地圖</button>
-                        <span id="lbl-grammar-info" class="top-nav-title-badge">關卡任務</span>
+
+            <!-- 步驟 5.5：語法介紹教室 -->
+            <div id="step-grammar" class="step-page">
+                <div class="top-nav">
+                    <button class="btn-back-step" onclick="goToStep('step-lesson')"><i class="fa-solid fa-arrow-left"></i> 回闖關地圖</button>
+                    <span id="lbl-grammar-info" class="top-nav-title-badge">關卡任務</span>
+                </div>
+
+                <div id="area-grammar-dialog">
+                    <div class="grammar-dialog-header">
+                        <h3 style="margin: 0; color: #4338ca; font-size: 1.15rem;"><i class="fa-solid fa-book-open"></i> 關卡任務</h3>
+                        <span id="lbl-dialog-counter" style="font-size: 0.85rem; color: #6b7280; font-weight: bold;">1 / 1</span>
                     </div>
 
-                    <div id="area-grammar-dialog">
-                        <div class="grammar-dialog-header">
-                            <h3 style="margin: 0; color: #4338ca; font-size: 1.15rem;"><i class="fa-solid fa-book-open"></i> 關卡任務</h3>
-                            <span id="lbl-dialog-counter" style="font-size: 0.85rem; color: #6b7280; font-weight: bold;">1 / 1</span>
-                        </div>
-
-                        <div class="grammar-dialog-box" id="box-grammar-dialog-main" onclick="completeTypewriterImmediately()">
-                            <span id="lbl-grammar-dialog">...</span>
-                        </div>
-
-                        <div class="grammar-example-box" id="box-grammar-example">
-                            <div class="grammar-example-title"><i class="fa-solid fa-bookmark"></i> 例句參考：</div>
-                            <div class="grammar-example-list" id="container-grammar-example-list"></div>
-                        </div>
-
-                        <div class="grammar-bottom-actions-container">
-                            <div class="grammar-nav-btns">
-                                <button type="button" class="btn-grammar-sub" id="btn-prev-dialog" onclick="prevGrammarDialog()"><i class="fa-solid fa-arrow-left"></i> 上一步</button>
-                                <button type="button" class="btn-grammar-sub ld-skip-btn" onclick="skipGrammarDialog()"><i class="fa-solid fa-forward-step"></i> 跳過對話</button>
-                            </div>
-                            <button type="button" class="btn-confirm grammar-next-main-btn" id="btn-next-dialog" onclick="nextGrammarDialog()">下一步 <i class="fa-solid fa-arrow-right"></i></button>
-                        </div>
+                    <div class="grammar-dialog-box" id="box-grammar-dialog-main" onclick="completeTypewriterImmediately()">
+                        <span id="lbl-grammar-dialog">...</span>
                     </div>
 
-                    <div id="area-grammar-quiz" style="display: none; margin-top: 15px; padding: 0 2px; box-sizing: border-box; width: 100%;">
-                        <h3 style="margin-top: 0; color: var(--duo-dark); text-align: center; font-size: 1.15rem;"><i class="fa-solid fa-pen-to-square"></i> 小試身手</h3>
-                        <p id="lbl-grammar-instruction" style="display: none;"></p>
-                        <div id="container-grammar-questions" style="width: 100%; box-sizing: border-box; text-align: left !important;"></div>
-                        
-                        <!-- 點選字塊模式 -->
-                        <div id="grammar-choices-wrapper">
-                            
-                            <div id="container-grammar-choices" style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;"></div>
-                        </div>
+                    <div class="grammar-example-box" id="box-grammar-example">
+                        <div class="grammar-example-title"><i class="fa-solid fa-bookmark"></i> 例句參考：</div>
+                        <div class="grammar-example-list" id="container-grammar-example-list"></div>
+                    </div>
 
-                        <!-- 鍵盤輸入打字模式 -->
-                        <div id="grammar-type-wrapper" style="display: none; width: 100%; max-width: 360px; margin: 12px auto 6px auto;">
-                            <input type="text" id="input-grammar-typed" class="vocab-input" placeholder="請輸入答案" autocomplete="off" autocorrect="off" autocapitalize="none">
+                    <div class="grammar-bottom-actions-container">
+                        <div class="grammar-nav-btns">
+                            <button type="button" class="btn-grammar-sub" id="btn-prev-dialog" onclick="prevGrammarDialog()"><i class="fa-solid fa-arrow-left"></i> 上一步</button>
+                            <button type="button" class="btn-grammar-sub ld-skip-btn" onclick="skipGrammarDialog()"><i class="fa-solid fa-forward-step"></i> 跳過對話</button>
                         </div>
+                        <button type="button" class="btn-confirm grammar-next-main-btn" id="btn-next-dialog" onclick="nextGrammarDialog()">下一步 <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
 
-                        <!-- 檢查答案與切換鍵盤按鈕平行排版行 -->
-                        <div class="block-action-parallel-row" style="margin-top: 12px;">
-                            <button class="btn-block-mode-icon-btn" id="btn-grammar-mode-toggle" onclick="toggleGrammarInputMode()" title="切換作答方式 (字塊 / 鍵盤)">
-                                <i class="fa-solid fa-keyboard" id="icon-grammar-mode"></i>
-                            </button>
-                            <button class="btn-confirm btn-grammar-action-narrow" id="btn-check-grammar" onclick="checkGrammarQuiz()" style="flex: 1; margin-top: 0;">
-                                <i class="fa-solid fa-check"></i> 送出答案
-                            </button>
-                            <button class="btn-confirm" id="btn-grammar-action" style="display: none;"></button>
-                        </div>
+                <div id="area-grammar-quiz" style="display: none; margin-top: 15px; padding: 0 2px; box-sizing: border-box; width: 100%;">
+                    <h3 style="margin-top: 0; color: var(--duo-dark); text-align: center; font-size: 1.15rem;"><i class="fa-solid fa-pen-to-square"></i> 小試身手</h3>
+                    <p id="lbl-grammar-instruction" style="display: none;"></p>
+                    <div id="container-grammar-questions" style="width: 100%; box-sizing: border-box; text-align: left !important;"></div>
 
-                        <div class="result-box" id="box-grammar-result" style="display: none; margin-top: 15px;">
-                            <div id="lbl-grammar-result-text"></div>
+                    <!-- 點選字塊模式 -->
+                    <div id="grammar-choices-wrapper">
+                        <div id="container-grammar-choices" style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;"></div>
+                    </div>
+
+                    <!-- 鍵盤輸入打字模式 -->
+                    <div id="grammar-type-wrapper" style="display: none; width: 100%; max-width: 360px; margin: 12px auto 6px auto;">
+                        <input type="text" id="input-grammar-typed" class="vocab-input" placeholder="請輸入答案" autocomplete="off" autocorrect="off" autocapitalize="none">
+                    </div>
+
+                    <!-- 檢查答案與切換鍵盤按鈕平行排版行 -->
+                    <div class="block-action-parallel-row" style="margin-top: 12px;">
+                        <button class="btn-block-mode-icon-btn" id="btn-grammar-mode-toggle" onclick="toggleGrammarInputMode()" title="切換作答方式 (字塊 / 鍵盤)">
+                            <i class="fa-solid fa-keyboard" id="icon-grammar-mode"></i>
+                        </button>
+                        <button class="btn-confirm btn-grammar-action-narrow" id="btn-check-grammar" onclick="checkGrammarQuiz()" style="flex: 1; margin-top: 0;">
+                            <i class="fa-solid fa-check"></i> 送出答案
+                        </button>
+                        <button class="btn-confirm" id="btn-grammar-action" style="display: none;"></button>
+                    </div>
+
+                    <div class="result-box" id="box-grammar-result" style="display: none; margin-top: 15px;">
+                        <div id="lbl-grammar-result-text"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 步驟 6-A：Sentence 句子跟讀畫面 -->
+            <div id="step-quiz-shadow" class="step-page shadow-layout">
+                <div class="challenge-top-bar">
+                    <div class="lbl-quiz-info" id="lbl-shadow-mode-title">句子跟讀</div>
+                    <div class="gear-menu-container">
+                        <button class="btn-gear" onclick="toggleGearDropdown('gear-dropdown-shadow')"><i class="fa-solid fa-gear"></i></button>
+                        <div class="gear-dropdown" id="gear-dropdown-shadow">
+                            <button class="gear-dropdown-item" onclick="toggleGearDropdown('gear-dropdown-shadow')"><i class="fa-solid fa-play"></i> 繼續挑戰</button>
+                            <button class="gear-dropdown-item quit-item" onclick="promptQuitChallenge()"><i class="fa-solid fa-right-from-bracket"></i> 離開挑戰</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- 步驟 6-A：Sentence 句子跟讀畫面 -->
-                <div id="step-quiz-shadow" class="step-page shadow-layout">
-                    <div class="challenge-top-bar">
-                        <div class="lbl-quiz-info" id="lbl-shadow-mode-title">句子跟讀</div>
-                        <div class="gear-menu-container">
-                            <button class="btn-gear" onclick="toggleGearDropdown('gear-dropdown-shadow')"><i class="fa-solid fa-gear"></i></button>
-                            <div class="gear-dropdown" id="gear-dropdown-shadow">
-                                <button class="gear-dropdown-item" onclick="toggleGearDropdown('gear-dropdown-shadow')"><i class="fa-solid fa-play"></i> 繼續挑戰</button>
-                                <button class="gear-dropdown-item quit-item" onclick="promptQuitChallenge()"><i class="fa-solid fa-right-from-bracket"></i> 離開挑戰</button>
-                            </div>
-                        </div>
-                    </div>
+                <div class="timer-text-badge" id="lbl-timer-shadow">⏱ 05:00</div>
+                <div class="timer-progress-wrapper" id="bar-wrapper-shadow">
+                    <div class="timer-progress-bar" id="bar-progress-shadow"></div>
+                </div>
 
-                    <div class="timer-text-badge" id="lbl-timer-shadow">⏱ 05:00</div>
-                    <div class="timer-progress-wrapper" id="bar-wrapper-shadow">
-                        <div class="timer-progress-bar" id="bar-progress-shadow"></div>
+                <!-- 題目卡 -->
+                <div class="sl-card" data-peek="1">
+                    <button class="sl-listen-btn btn-listen" id="btn-play-audio" onclick="playAudio('press')" title="聽發音"><i class="fa-solid fa-volume-high"></i></button>
+                    <span class="sl-progress-chip" id="lbl-shadow-progress">0 / 0</span>
+                    <div class="sl-slot-target">
+                        <div class="target-text" id="lbl-target-text">載入中...</div>
                     </div>
-
-                    <!-- 題目卡 -->
-                    <div class="sl-card" data-peek="1">
-                        <button class="sl-listen-btn btn-listen" id="btn-play-audio" onclick="playAudio('press')" title="聽發音"><i class="fa-solid fa-volume-high"></i></button>
-                        <span class="sl-progress-chip" id="lbl-shadow-progress">0 / 0</span>
-                        <div class="sl-slot-target">
-                            <div class="target-text" id="lbl-target-text">載入中...</div>
-                        </div>
-                        <div class="sl-slot-trans is-empty">
-                            <div class="translation-text" id="lbl-translation"></div>
-                            <div id="lbl-hint" class="hint-text" style="display: none;"></div>
-                        </div>
-                        <button type="button" class="sl-peek-btn" onclick="togglePeek(this)" title="看中文"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <div class="sl-slot-trans is-empty">
+                        <div class="translation-text" id="lbl-translation"></div>
+                        <div id="lbl-hint" class="hint-text" style="display: none;"></div>
                     </div>
+                    <button type="button" class="sl-peek-btn" onclick="togglePeek(this)" title="看中文"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
 
-                    <!-- 答題框：文字輸入框 / 語音輸入框 / 辨識結果 都在同一個位置 -->
-                    <div class="ans-row result-empty" id="ans-row-shadow">
-                        <div class="answer-typing-box" id="answer-typing-box-shadow">
-                            <input type="text" id="input-answer-typed-shadow" class="vocab-input answer-typing-input" placeholder="輸入答案..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" onkeydown="if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); submitTypedAnswer(); }">
-                        </div>
-                        <div class="voice-hint-box">點右邊的 <i class="fa-solid fa-microphone" style="margin: 0 4px;"></i> 開始說話</div>
-                        <div class="result-box is-empty">
-                            <div><span class="rl-label">辨識結果：</span><span id="lbl-recognized-text" style="font-weight: bold; color: #374151;">-</span></div>
-                            <div class="score-badge" id="lbl-score">判定結果：--</div>
-                        </div>
-                        <div class="ans-mic">
-                            <button class="sl-btn btn-mic-reset" id="btn-reset-shadow" onclick="forceResetMicrophoneSession()" title="麥克風無聲音？點此重置"><i class="fa-solid fa-rotate"></i></button>
-                            <button class="sl-btn btn-record" id="btn-start-record" onclick="toggleRecording()" title="錄音"><i class="fa-solid fa-microphone sl-ic-idle"></i><i class="fa-solid fa-stop sl-ic-live"></i></button>
-                        </div>
+                <!-- 答題框：文字輸入框 / 語音輸入框 / 辨識結果 都在同一個位置 -->
+                <div class="ans-row result-empty" id="ans-row-shadow">
+                    <div class="answer-typing-box" id="answer-typing-box-shadow">
+                        <input type="text" id="input-answer-typed-shadow" class="vocab-input answer-typing-input" placeholder="輸入答案..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" onkeydown="if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); submitTypedAnswer(); }">
                     </div>
+                    <div class="voice-hint-box">點右邊的 <i class="fa-solid fa-microphone" style="margin: 0 4px;"></i> 開始說話</div>
+                    <div class="result-box is-empty">
+                        <div><span class="rl-label">辨識結果：</span><span id="lbl-recognized-text" style="font-weight: bold; color: #374151;">-</span></div>
+                        <div class="score-badge" id="lbl-score">判定結果：--</div>
+                    </div>
+                    <div class="ans-mic">
+                        <button class="sl-btn btn-mic-reset" id="btn-reset-shadow" onclick="forceResetMicrophoneSession()" title="麥克風無聲音？點此重置"><i class="fa-solid fa-rotate"></i></button>
+                        <button class="sl-btn btn-record" id="btn-start-record" onclick="toggleRecording()" title="錄音"><i class="fa-solid fa-microphone sl-ic-idle"></i><i class="fa-solid fa-stop sl-ic-live"></i></button>
+                    </div>
+                </div>
 
-                    <!-- 按鈕列：[切換圖示][比對答案 / 送出答案]；作答後整排換成「下一題」 -->
-                    <div class="act-row">
-                        <button type="button" class="btn-answer-mode-toggle act-toggle" onclick="toggleAnswerMode()" title="改用打字作答"><i class="fa-solid fa-keyboard"></i><span class="lbl-answer-mode-toggle">改用打字作答</span></button>
-                        <div class="act-main">
-                            <button class="btn-confirm" id="btn-submit-speech-eval" onclick="evaluateUserSpeech()" style="display:none; background:var(--duo-blue) !important; border-bottom-color:var(--duo-blue-shadow) !important;"><i class="fa-solid fa-check"></i> 比對答案</button>
-                            <button type="button" class="btn-confirm answer-submit-btn" onclick="submitTypedAnswer()"><i class="fa-solid fa-check"></i> 送出答案</button>
-                        </div>
-                        <div class="act-next">
-                            <button class="btn-nav-next" id="btn-next" onclick="nextQuestion()">下一題 <i class="fa-solid fa-arrow-right"></i></button>
-                            <button class="btn-finish-challenge" id="btn-finish-shadow" onclick="finishCurrentChallenge()"><i class="fa-solid fa-trophy"></i> 完成結算</button>
+                <!-- 按鈕列：[切換圖示][比對答案 / 送出答案]；作答後整排換成「下一題」 -->
+                <div class="act-row">
+                    <button type="button" class="btn-answer-mode-toggle act-toggle" onclick="toggleAnswerMode()" title="改用打字作答"><i class="fa-solid fa-keyboard"></i><span class="lbl-answer-mode-toggle">改用打字作答</span></button>
+                    <div class="act-main">
+                        <button class="btn-confirm" id="btn-submit-speech-eval" onclick="evaluateUserSpeech()" style="display:none; background:var(--duo-blue) !important; border-bottom-color:var(--duo-blue-shadow) !important;"><i class="fa-solid fa-check"></i> 比對答案</button>
+                        <button type="button" class="btn-confirm answer-submit-btn" onclick="submitTypedAnswer()"><i class="fa-solid fa-check"></i> 送出答案</button>
+                    </div>
+                    <div class="act-next">
+                        <button class="btn-nav-next" id="btn-next" onclick="nextQuestion()">下一題 <i class="fa-solid fa-arrow-right"></i></button>
+                        <button class="btn-finish-challenge" id="btn-finish-shadow" onclick="finishCurrentChallenge()"><i class="fa-solid fa-trophy"></i> 完成結算</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 步驟 6-G：對話挑戰畫面 -->
+            <div id="step-quiz-sentence-chat" class="step-page shadow-layout chat-layout">
+                <div class="challenge-top-bar">
+                    <div class="lbl-quiz-info" id="lbl-chat-mode-title">對話挑戰</div>
+                    <div class="gear-menu-container">
+                        <button class="btn-gear" onclick="toggleGearDropdown('gear-dropdown-chat')"><i class="fa-solid fa-gear"></i></button>
+                        <div class="gear-dropdown" id="gear-dropdown-chat">
+                            <button class="gear-dropdown-item" onclick="toggleGearDropdown('gear-dropdown-chat')"><i class="fa-solid fa-play"></i> 繼續挑戰</button>
+                            <button class="gear-dropdown-item quit-item" onclick="promptQuitChallenge()"><i class="fa-solid fa-right-from-bracket"></i> 離開挑戰</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- 步驟 6-G：對話挑戰畫面 -->
-                <div id="step-quiz-sentence-chat" class="step-page shadow-layout chat-layout">
-                    <div class="challenge-top-bar">
-                        <div class="lbl-quiz-info" id="lbl-chat-mode-title">對話挑戰</div>
-                        <div class="gear-menu-container">
-                            <button class="btn-gear" onclick="toggleGearDropdown('gear-dropdown-chat')"><i class="fa-solid fa-gear"></i></button>
-                            <div class="gear-dropdown" id="gear-dropdown-chat">
-                                <button class="gear-dropdown-item" onclick="toggleGearDropdown('gear-dropdown-chat')"><i class="fa-solid fa-play"></i> 繼續挑戰</button>
-                                <button class="gear-dropdown-item quit-item" onclick="promptQuitChallenge()"><i class="fa-solid fa-right-from-bracket"></i> 離開挑戰</button>
-                            </div>
-                        </div>
-                    </div>
+                <div class="timer-text-badge" id="lbl-timer-chat">⏱ 05:00</div>
+                <div class="timer-progress-wrapper" id="bar-wrapper-chat">
+                    <div class="timer-progress-bar" id="bar-progress-chat"></div>
+                </div>
 
-                    <div class="timer-text-badge" id="lbl-timer-chat">⏱ 05:00</div>
-                    <div class="timer-progress-wrapper" id="bar-wrapper-chat">
-                        <div class="timer-progress-bar" id="bar-progress-chat"></div>
-                    </div>
-
-                    <!-- 對話卡：語音播放鍵直接在對話框內 -->
-                    <div class="sl-card chat-card">
-                        <span class="chat-instruction" id="lbl-chat-instruction-top">角色 A：說出提問句子</span>
-                        <span class="sl-progress-chip" id="lbl-chat-progress">0 / 0</span>
-                        <div class="chat-dialog-stage">
-                            <div class="chat-slot">
-                                <div class="chat-bubble-row bubble-row-left" id="row-chat-bubble-a">
-                                    <div class="chat-bubble-avatar" id="avatar-chat-a" style="display: none;">
-                                        <img loading="lazy" decoding="async" src="images/avatar.png" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='images/avatar.png';" alt="User">
-                                    </div>
-                                    <div class="chat-msg-bubble bubble-a" id="bubble-chat-a" onclick="handleBubbleAClick()">
-                                        <span id="lbl-chat-bubble-a-text">...</span>
-                                        <button class="chat-bubble-play-btn" id="btn-bubble-play-a" onclick="playSpeakerAAudio(event)" title="播放發音" style="display:none;">
-                                            <i class="fa-solid fa-play"></i>
-                                        </button>
-                                    </div>
+                <!-- 對話卡：語音播放鍵直接在對話框內 -->
+                <div class="sl-card chat-card">
+                    <span class="chat-instruction" id="lbl-chat-instruction-top">角色 A：說出提問句子</span>
+                    <span class="sl-progress-chip" id="lbl-chat-progress">0 / 0</span>
+                    <div class="chat-dialog-stage">
+                        <div class="chat-slot">
+                            <div class="chat-bubble-row bubble-row-left" id="row-chat-bubble-a">
+                                <div class="chat-bubble-avatar" id="avatar-chat-a" style="display: none;">
+                                    <img loading="lazy" decoding="async" src="images/avatar.png" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='images/avatar.png';" alt="User">
                                 </div>
-                            </div>
-                            <div class="chat-slot">
-                                <div class="chat-bubble-row bubble-row-right" id="row-chat-bubble-b" style="display: none;">
-                                    <div class="chat-msg-bubble bubble-b" id="bubble-chat-b" onclick="handleBubbleBClick()">
-                                        <span id="lbl-chat-bubble-b-text">...</span>
-                                        <button class="chat-bubble-play-btn" id="btn-bubble-play-b" onclick="playSpeakerBAudio(event)" title="播放發音">
-                                            <i class="fa-solid fa-play"></i>
-                                        </button>
-                                    </div>
-                                    <div class="chat-bubble-avatar" id="avatar-chat-b">
-                                        <img loading="lazy" decoding="async" src="images/avatar.png" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='images/avatar.png';" alt="Partner">
-                                    </div>
+                                <div class="chat-msg-bubble bubble-a" id="bubble-chat-a" onclick="handleBubbleAClick()">
+                                    <span id="lbl-chat-bubble-a-text">...</span>
+                                    <button class="chat-bubble-play-btn" id="btn-bubble-play-a" onclick="playSpeakerAAudio(event)" title="播放發音" style="display:none;">
+                                        <i class="fa-solid fa-play"></i>
+                                    </button>
                                 </div>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- 提示詞已改放進對話框內；此元素僅供程式相容，不顯示 -->
-                    <div id="chat-a-hint-bubble" style="display: none;">
-                        <div id="lbl-chat-a-hint-title">提示：</div>
-                        <div id="lbl-chat-a-hint-text">...</div>
-                    </div>
-
-                    <!-- 答題框：文字輸入框 / 語音輸入框 / 辨識結果 都在同一個位置 -->
-                    <div class="ans-row result-empty" id="ans-row-chat">
-                        <div class="answer-typing-box" id="answer-typing-box-chat">
-                            <input type="text" id="input-answer-typed-chat" class="vocab-input answer-typing-input" placeholder="輸入答案..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" onkeydown="if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); submitTypedAnswer(); }">
-                        </div>
-                        <div class="voice-hint-box">點右邊的 <i class="fa-solid fa-microphone" style="margin: 0 4px;"></i> 開始說話</div>
-                        <div class="result-box is-empty">
-                            <div><span class="rl-label">辨識結果：</span><span id="lbl-chat-recognized-text" style="font-weight: bold; color: #374151;">-</span></div>
-                            <div class="score-badge" id="lbl-chat-score">判定結果：--</div>
-                        </div>
-                        <div class="ans-mic">
-                            <button class="sl-btn btn-mic-reset" id="btn-reset-chat" onclick="forceResetMicrophoneSession()" title="麥克風無聲音？點此重置"><i class="fa-solid fa-rotate"></i></button>
-                            <button class="sl-btn btn-record" id="btn-chat-start-record" onclick="toggleRecording()" title="錄音"><i class="fa-solid fa-microphone sl-ic-idle"></i><i class="fa-solid fa-stop sl-ic-live"></i></button>
-                        </div>
-                    </div>
-
-                    <!-- 按鈕列：[切換圖示][比對答案 / 送出答案]；作答後整排換成「下一題」 -->
-                    <div class="act-row">
-                        <button type="button" class="btn-answer-mode-toggle act-toggle" onclick="toggleAnswerMode()" title="改用打字作答"><i class="fa-solid fa-keyboard"></i><span class="lbl-answer-mode-toggle">改用打字作答</span></button>
-                        <div class="act-main">
-                            <button class="btn-confirm" id="btn-chat-submit-speech-eval" onclick="evaluateUserSpeech()" style="display:none; background:var(--duo-blue) !important; border-bottom-color:var(--duo-blue-shadow) !important;"><i class="fa-solid fa-check"></i> 比對答案</button>
-                            <button type="button" class="btn-confirm answer-submit-btn" onclick="submitTypedAnswer()"><i class="fa-solid fa-check"></i> 送出答案</button>
-                        </div>
-                        <div class="act-next">
-                            <button class="btn-nav-next" id="btn-chat-next" onclick="nextChatRound()">下一題 <i class="fa-solid fa-arrow-right"></i></button>
-                            <button class="btn-finish-challenge" id="btn-finish-chat" onclick="finishCurrentChallenge()"><i class="fa-solid fa-trophy"></i> 完成結算</button>
+                        <div class="chat-slot">
+                            <div class="chat-bubble-row bubble-row-right" id="row-chat-bubble-b" style="display: none;">
+                                <div class="chat-msg-bubble bubble-b" id="bubble-chat-b" onclick="handleBubbleBClick()">
+                                    <span id="lbl-chat-bubble-b-text">...</span>
+                                    <button class="chat-bubble-play-btn" id="btn-bubble-play-b" onclick="playSpeakerBAudio(event)" title="播放發音">
+                                        <i class="fa-solid fa-play"></i>
+                                    </button>
+                                </div>
+                                <div class="chat-bubble-avatar" id="avatar-chat-b">
+                                    <img loading="lazy" decoding="async" src="images/avatar.png" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='images/avatar.png';" alt="Partner">
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 步驟 6-B：字塊重組畫面 -->
-                <div id="step-quiz-blocks" class="step-page shadow-layout blk-layout">
-                    <div class="challenge-top-bar">
-                        <div class="lbl-quiz-info" id="lbl-blocks-mode-title">字塊重組</div>
-                        <div class="gear-menu-container">
-                            <button class="btn-gear" onclick="toggleGearDropdown('gear-dropdown-blocks')"><i class="fa-solid fa-gear"></i></button>
-                            <div class="gear-dropdown" id="gear-dropdown-blocks">
-                                <button class="gear-dropdown-item" onclick="toggleGearDropdown('gear-dropdown-blocks')"><i class="fa-solid fa-play"></i> 繼續挑戰</button>
-                                <button class="gear-dropdown-item quit-item" onclick="promptQuitChallenge()"><i class="fa-solid fa-right-from-bracket"></i> 離開挑戰</button>
-                            </div>
-                        </div>
-                    </div>
+                <!-- 提示詞已改放進對話框內；此元素僅供程式相容，不顯示 -->
+                <div id="chat-a-hint-bubble" style="display: none;">
+                    <div id="lbl-chat-a-hint-title">提示：</div>
+                    <div id="lbl-chat-a-hint-text">...</div>
+                </div>
 
-                    <div class="timer-text-badge" id="lbl-timer-blocks">⏱ 05:00</div>
-                    <div class="timer-progress-wrapper" id="bar-wrapper-blocks">
-                        <div class="timer-progress-bar" id="bar-progress-blocks"></div>
+                <!-- 答題框：文字輸入框 / 語音輸入框 / 辨識結果 都在同一個位置 -->
+                <div class="ans-row result-empty" id="ans-row-chat">
+                    <div class="answer-typing-box" id="answer-typing-box-chat">
+                        <input type="text" id="input-answer-typed-chat" class="vocab-input answer-typing-input" placeholder="輸入答案..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" onkeydown="if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); submitTypedAnswer(); }">
                     </div>
-
-                    <!-- 題目卡 -->
-                    <div class="sl-card" data-peek="1">
-                        <button class="sl-listen-btn btn-listen" id="btn-play-block-audio" onclick="playBlockAudio('press')" title="聽發音"><i class="fa-solid fa-volume-high"></i></button>
-                        <span class="sl-progress-chip" id="lbl-blocks-progress">0 / 0</span>
-                        <div class="sl-slot-target sl-blk">
-                            <div class="blk-instruction" id="lbl-blocks-instruction-title" style="display: none;"></div>
-                        </div>
-                        <div class="sl-slot-trans is-empty">
-                            <div class="translation-text" id="lbl-block-translation"></div>
-                        </div>
-                        <button type="button" class="sl-peek-btn" onclick="togglePeek(this)" title="看中文"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <div class="voice-hint-box">點右邊的 <i class="fa-solid fa-microphone" style="margin: 0 4px;"></i> 開始說話</div>
+                    <div class="result-box is-empty">
+                        <div><span class="rl-label">辨識結果：</span><span id="lbl-chat-recognized-text" style="font-weight: bold; color: #374151;">-</span></div>
+                        <div class="score-badge" id="lbl-chat-score">判定結果：--</div>
                     </div>
-
-                    <!-- 作答區：字塊（答案列＋字塊池）或鍵盤輸入；作答後答案列位置改顯示判定結果 -->
-                    <div class="blk-stage" id="blk-stage">
-                        <div id="area-block-click-mode">
-                            <div id="zone-answer" class="block-zone"></div>
-                            <div id="zone-options" class="block-zone" style="border-bottom: none; background: #f9fafb; border-radius: 12px;"></div>
-                        </div>
-                        <div id="area-block-type-mode" style="display: none;">
-                            <input type="text" id="input-block-typed" class="vocab-input" placeholder="輸入答案..." autocomplete="off" autocorrect="off" autocapitalize="none">
-                            <div id="zone-options-type-hint" class="block-zone" style="display: none !important;"></div>
-                        </div>
-                        <div class="result-box is-empty"><div class="score-badge" id="lbl-block-score">判定結果：--</div></div>
+                    <div class="ans-mic">
+                        <button class="sl-btn btn-mic-reset" id="btn-reset-chat" onclick="forceResetMicrophoneSession()" title="麥克風無聲音？點此重置"><i class="fa-solid fa-rotate"></i></button>
+                        <button class="sl-btn btn-record" id="btn-chat-start-record" onclick="toggleRecording()" title="錄音"><i class="fa-solid fa-microphone sl-ic-idle"></i><i class="fa-solid fa-stop sl-ic-live"></i></button>
                     </div>
+                </div>
 
-                    <div class="act-row">
-                        <button class="btn-block-mode-icon-btn act-toggle" id="btn-block-mode-toggle" onclick="toggleBlockInputMode()" title="切換作答方式 (字塊 / 鍵盤)"><i class="fa-solid fa-keyboard" id="icon-block-mode"></i></button>
-                        <div class="act-main">
-                            <button class="btn-confirm" id="btn-check-block" onclick="checkBlockAnswer()"><i class="fa-solid fa-check"></i> 檢查答案</button>
-                        </div>
-                        <div class="act-next">
-                            <button class="btn-nav-next" id="btn-block-next" onclick="nextQuestion()">下一題 <i class="fa-solid fa-arrow-right"></i></button>
-                            <button class="btn-finish-challenge" id="btn-finish-blocks" onclick="finishCurrentChallenge()"><i class="fa-solid fa-trophy"></i> 完成結算</button>
+                <!-- 按鈕列：[切換圖示][比對答案 / 送出答案]；作答後整排換成「下一題」 -->
+                <div class="act-row">
+                    <button type="button" class="btn-answer-mode-toggle act-toggle" onclick="toggleAnswerMode()" title="改用打字作答"><i class="fa-solid fa-keyboard"></i><span class="lbl-answer-mode-toggle">改用打字作答</span></button>
+                    <div class="act-main">
+                        <button class="btn-confirm" id="btn-chat-submit-speech-eval" onclick="evaluateUserSpeech()" style="display:none; background:var(--duo-blue) !important; border-bottom-color:var(--duo-blue-shadow) !important;"><i class="fa-solid fa-check"></i> 比對答案</button>
+                        <button type="button" class="btn-confirm answer-submit-btn" onclick="submitTypedAnswer()"><i class="fa-solid fa-check"></i> 送出答案</button>
+                    </div>
+                    <div class="act-next">
+                        <button class="btn-nav-next" id="btn-chat-next" onclick="nextChatRound()">下一題 <i class="fa-solid fa-arrow-right"></i></button>
+                        <button class="btn-finish-challenge" id="btn-finish-chat" onclick="finishCurrentChallenge()"><i class="fa-solid fa-trophy"></i> 完成結算</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 步驟 6-B：字塊重組畫面 -->
+            <div id="step-quiz-blocks" class="step-page shadow-layout blk-layout">
+                <div class="challenge-top-bar">
+                    <div class="lbl-quiz-info" id="lbl-blocks-mode-title">字塊重組</div>
+                    <div class="gear-menu-container">
+                        <button class="btn-gear" onclick="toggleGearDropdown('gear-dropdown-blocks')"><i class="fa-solid fa-gear"></i></button>
+                        <div class="gear-dropdown" id="gear-dropdown-blocks">
+                            <button class="gear-dropdown-item" onclick="toggleGearDropdown('gear-dropdown-blocks')"><i class="fa-solid fa-play"></i> 繼續挑戰</button>
+                            <button class="gear-dropdown-item quit-item" onclick="promptQuitChallenge()"><i class="fa-solid fa-right-from-bracket"></i> 離開挑戰</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- 步驟 6-H：0A 字母臨摹畫面 -->
-                <div id="step-quiz-trace" class="step-page trace-layout">
-                    <div class="challenge-top-bar">
-                        <div class="lbl-quiz-info" id="lbl-trace-title">字母臨摹</div>
-                        <div class="gear-menu-container">
-                            <button class="btn-gear" onclick="toggleGearDropdown('gear-dropdown-trace')"><i class="fa-solid fa-gear"></i></button>
-                            <div class="gear-dropdown" id="gear-dropdown-trace">
-                                <button class="gear-dropdown-item" onclick="toggleGearDropdown('gear-dropdown-trace')"><i class="fa-solid fa-play"></i> 繼續挑戰</button>
-                                <button class="gear-dropdown-item quit-item" onclick="promptQuitChallenge()"><i class="fa-solid fa-right-from-bracket"></i> 離開挑戰</button>
-                            </div>
+                <div class="timer-text-badge" id="lbl-timer-blocks">⏱ 05:00</div>
+                <div class="timer-progress-wrapper" id="bar-wrapper-blocks">
+                    <div class="timer-progress-bar" id="bar-progress-blocks"></div>
+                </div>
+
+                <!-- 題目卡 -->
+                <div class="sl-card" data-peek="1">
+                    <button class="sl-listen-btn btn-listen" id="btn-play-block-audio" onclick="playBlockAudio('press')" title="聽發音"><i class="fa-solid fa-volume-high"></i></button>
+                    <span class="sl-progress-chip" id="lbl-blocks-progress">0 / 0</span>
+                    <div class="sl-slot-target sl-blk">
+                        <div class="blk-instruction" id="lbl-blocks-instruction-title" style="display: none;"></div>
+                    </div>
+                    <div class="sl-slot-trans is-empty">
+                        <div class="translation-text" id="lbl-block-translation"></div>
+                    </div>
+                    <button type="button" class="sl-peek-btn" onclick="togglePeek(this)" title="看中文"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+
+                <!-- 作答區：字塊（答案列＋字塊池）或鍵盤輸入；作答後答案列位置改顯示判定結果 -->
+                <div class="blk-stage" id="blk-stage">
+                    <div id="area-block-click-mode">
+                        <div id="zone-answer" class="block-zone"></div>
+                        <div id="zone-options" class="block-zone" style="border-bottom: none; background: #f9fafb; border-radius: 12px;"></div>
+                    </div>
+                    <div id="area-block-type-mode" style="display: none;">
+                        <input type="text" id="input-block-typed" class="vocab-input" placeholder="輸入答案..." autocomplete="off" autocorrect="off" autocapitalize="none">
+                        <div id="zone-options-type-hint" class="block-zone" style="display: none !important;"></div>
+                    </div>
+                    <div class="result-box is-empty"><div class="score-badge" id="lbl-block-score">判定結果：--</div></div>
+                </div>
+
+                <div class="act-row">
+                    <button class="btn-block-mode-icon-btn act-toggle" id="btn-block-mode-toggle" onclick="toggleBlockInputMode()" title="切換作答方式 (字塊 / 鍵盤)"><i class="fa-solid fa-keyboard" id="icon-block-mode"></i></button>
+                    <div class="act-main">
+                        <button class="btn-confirm" id="btn-check-block" onclick="checkBlockAnswer()"><i class="fa-solid fa-check"></i> 檢查答案</button>
+                    </div>
+                    <div class="act-next">
+                        <button class="btn-nav-next" id="btn-block-next" onclick="nextQuestion()">下一題 <i class="fa-solid fa-arrow-right"></i></button>
+                        <button class="btn-finish-challenge" id="btn-finish-blocks" onclick="finishCurrentChallenge()"><i class="fa-solid fa-trophy"></i> 完成結算</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 步驟 6-H：0A 字母臨摹畫面 -->
+            <div id="step-quiz-trace" class="step-page trace-layout">
+                <div class="challenge-top-bar">
+                    <div class="lbl-quiz-info" id="lbl-trace-title">字母臨摹</div>
+                    <div class="gear-menu-container">
+                        <button class="btn-gear" onclick="toggleGearDropdown('gear-dropdown-trace')"><i class="fa-solid fa-gear"></i></button>
+                        <div class="gear-dropdown" id="gear-dropdown-trace">
+                            <button class="gear-dropdown-item" onclick="toggleGearDropdown('gear-dropdown-trace')"><i class="fa-solid fa-play"></i> 繼續挑戰</button>
+                            <button class="gear-dropdown-item quit-item" onclick="promptQuitChallenge()"><i class="fa-solid fa-right-from-bracket"></i> 離開挑戰</button>
                         </div>
                     </div>
+                </div>
 
-                    <div class="trace-card">
-                        <button class="trace-listen-btn" onclick="playTraceAudio()" title="聽發音" aria-label="聽發音"><i class="fa-solid fa-volume-high"></i></button>
-                        <div class="trace-progress-chip" id="lbl-trace-progress">0 / 0</div>
-                        <div class="trace-char-title" id="lbl-trace-char-title">あ</div>
-                        <div id="trace-stroke-dots-container" class="trace-stroke-dots"></div>
-                        <div id="trace-canvas-container" class="trace-box-wrapper"></div>
+                <div class="trace-card">
+                    <button class="trace-listen-btn" onclick="playTraceAudio()" title="聽發音" aria-label="聽發音"><i class="fa-solid fa-volume-high"></i></button>
+                    <div class="trace-progress-chip" id="lbl-trace-progress">0 / 0</div>
+                    <div class="trace-char-title" id="lbl-trace-char-title">あ</div>
+                    <div id="trace-stroke-dots-container" class="trace-stroke-dots"></div>
+                    <div id="trace-canvas-container" class="trace-box-wrapper"></div>
+                </div>
+
+                <div class="result-box trace-result-box">
+                    <div class="score-badge" id="lbl-trace-feedback">沿著藍色虛線書寫</div>
+                </div>
+
+                <div class="trace-act-row">
+                    <button class="trace-reset-btn" onclick="traceReset()" title="重寫" aria-label="重寫"><i class="fa-solid fa-rotate-left"></i></button>
+                    <div class="trace-act-main">
+                        <button class="btn-confirm" id="btn-submit-trace" onclick="submitTraceAnswer()">
+                            <i class="fa-solid fa-check"></i> 驗證筆劃並完成
+                        </button>
+                        <button class="btn-nav-next trace-next-btn" id="btn-trace-next" onclick="nextTraceQuestion()">下一題 <i class="fa-solid fa-arrow-right"></i></button>
+                        <button class="btn-finish-challenge trace-finish-btn" id="btn-finish-trace" onclick="finishCurrentChallenge()"><i class="fa-solid fa-trophy"></i> 完成結算</button>
                     </div>
+                </div>
+            </div>
 
-                    <div class="result-box trace-result-box">
-                        <div class="score-badge" id="lbl-trace-feedback">沿著藍色虛線書寫</div>
-                    </div>
-
-                    <div class="trace-act-row">
-                        <button class="trace-reset-btn" onclick="traceReset()" title="重寫" aria-label="重寫"><i class="fa-solid fa-rotate-left"></i></button>
-                        <div class="trace-act-main">
-                            <button class="btn-confirm" id="btn-submit-trace" onclick="submitTraceAnswer()">
-                                <i class="fa-solid fa-check"></i> 驗證筆劃並完成
+            <!-- 步驟 6-D：通用單字跟讀畫面 -->
+            <div id="step-quiz-word-shadow" class="step-page shadow-layout">
+                <div class="challenge-top-bar">
+                    <div class="lbl-quiz-info" id="lbl-word-shadow-title">單字跟讀</div>
+                    <div class="gear-menu-container">
+                        <button class="btn-gear" onclick="toggleGearDropdown('gear-dropdown-word-shadow')"><i class="fa-solid fa-gear"></i></button>
+                        <div class="gear-dropdown" id="gear-dropdown-word-shadow">
+                            <button class="gear-dropdown-item" id="btn-toggle-word-pron" onclick="toggleWordPronunciationMode()">
+                                <i class="fa-solid fa-font"></i> <span id="lbl-toggle-word-pron-text">切換 羅馬拼音</span>
                             </button>
-                            <button class="btn-nav-next trace-next-btn" id="btn-trace-next" onclick="nextTraceQuestion()">下一題 <i class="fa-solid fa-arrow-right"></i></button>
-                            <button class="btn-finish-challenge trace-finish-btn" id="btn-finish-trace" onclick="finishCurrentChallenge()"><i class="fa-solid fa-trophy"></i> 完成結算</button>
+                            <button class="gear-dropdown-item" onclick="toggleGearDropdown('gear-dropdown-word-shadow')"><i class="fa-solid fa-play"></i> 繼續挑戰</button>
+                            <button class="gear-dropdown-item quit-item" onclick="promptQuitChallenge()"><i class="fa-solid fa-right-from-bracket"></i> 離開挑戰</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- 步驟 6-D：通用單字跟讀畫面 -->
-                <div id="step-quiz-word-shadow" class="step-page shadow-layout">
-                    <div class="challenge-top-bar">
-                        <div class="lbl-quiz-info" id="lbl-word-shadow-title">單字跟讀</div>
-                        <div class="gear-menu-container">
-                            <button class="btn-gear" onclick="toggleGearDropdown('gear-dropdown-word-shadow')"><i class="fa-solid fa-gear"></i></button>
-                            <div class="gear-dropdown" id="gear-dropdown-word-shadow">
-                                <button class="gear-dropdown-item" id="btn-toggle-word-pron" onclick="toggleWordPronunciationMode()">
-                                    <i class="fa-solid fa-font"></i> <span id="lbl-toggle-word-pron-text">切換 羅馬拼音</span>
-                                </button>
-                                <button class="gear-dropdown-item" onclick="toggleGearDropdown('gear-dropdown-word-shadow')"><i class="fa-solid fa-play"></i> 繼續挑戰</button>
-                                <button class="gear-dropdown-item quit-item" onclick="promptQuitChallenge()"><i class="fa-solid fa-right-from-bracket"></i> 離開挑戰</button>
-                            </div>
-                        </div>
-                    </div>
+                <div class="timer-text-badge" id="lbl-timer-word-shadow">⏱ 05:00</div>
+                <div class="timer-progress-wrapper" id="bar-wrapper-word-shadow">
+                    <div class="timer-progress-bar" id="bar-progress-word-shadow"></div>
+                </div>
 
-                    <div class="timer-text-badge" id="lbl-timer-word-shadow">⏱ 05:00</div>
-                    <div class="timer-progress-wrapper" id="bar-wrapper-word-shadow">
-                        <div class="timer-progress-bar" id="bar-progress-word-shadow"></div>
+                <!-- 題目卡 -->
+                <div class="sl-card" data-peek="1">
+                    <button class="sl-listen-btn btn-listen" id="btn-word-shadow-play-audio" onclick="playWordAudio('press')" title="聽發音"><i class="fa-solid fa-volume-high"></i></button>
+                    <span class="sl-progress-chip" id="lbl-word-shadow-progress">0 / 0</span>
+                    <div class="sl-slot-target sl-word">
+                        <div class="target-text" id="lbl-word-shadow-target-text">載入中...</div>
                     </div>
-
-                    <!-- 題目卡 -->
-                    <div class="sl-card" data-peek="1">
-                        <button class="sl-listen-btn btn-listen" id="btn-word-shadow-play-audio" onclick="playWordAudio('press')" title="聽發音"><i class="fa-solid fa-volume-high"></i></button>
-                        <span class="sl-progress-chip" id="lbl-word-shadow-progress">0 / 0</span>
-                        <div class="sl-slot-target sl-word">
-                            <div class="target-text" id="lbl-word-shadow-target-text">載入中...</div>
-                        </div>
-                        <div class="sl-slot-sub">
-                            <div id="lbl-word-shadow-subtext"></div>
-                        </div>
-                        <div class="sl-slot-trans sl-word is-empty">
-                            <div class="translation-text" id="lbl-word-shadow-translation"></div>
-                        </div>
-                        <button type="button" class="sl-peek-btn" onclick="togglePeek(this)" title="看中文"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <div class="sl-slot-sub">
+                        <div id="lbl-word-shadow-subtext"></div>
                     </div>
-
-                    <!-- 答題框：文字輸入框 / 語音輸入框 / 辨識結果 都在同一個位置 -->
-                    <div class="ans-row result-empty" id="ans-row-word-shadow">
-                        <div class="answer-typing-box" id="answer-typing-box-word-shadow">
-                            <input type="text" id="input-answer-typed-word-shadow" class="vocab-input answer-typing-input" placeholder="輸入答案..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" onkeydown="if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); submitTypedAnswer(); }">
-                        </div>
-                        <div class="voice-hint-box">點右邊的 <i class="fa-solid fa-microphone" style="margin: 0 4px;"></i> 開始說話</div>
-                        <div class="result-box is-empty">
-                            <div><span class="rl-label">辨識結果：</span><span id="lbl-word-shadow-recognized-text" style="font-weight: bold; color: #374151;">-</span></div>
-                            <div class="score-badge" id="lbl-word-shadow-score">判定結果：--</div>
-                        </div>
-                        <div class="ans-mic">
-                            <button class="sl-btn btn-mic-reset" id="btn-reset-word-shadow" onclick="forceResetMicrophoneSession()" title="麥克風無聲音？點此重置"><i class="fa-solid fa-rotate"></i></button>
-                            <button class="sl-btn btn-record" id="btn-word-shadow-start-record" onclick="toggleRecording()" title="錄音"><i class="fa-solid fa-microphone sl-ic-idle"></i><i class="fa-solid fa-stop sl-ic-live"></i></button>
-                        </div>
+                    <div class="sl-slot-trans sl-word is-empty">
+                        <div class="translation-text" id="lbl-word-shadow-translation"></div>
                     </div>
+                    <button type="button" class="sl-peek-btn" onclick="togglePeek(this)" title="看中文"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
 
-                    <!-- 按鈕列：[切換圖示][比對答案 / 送出答案]；作答後整排換成「下一題」 -->
-                    <div class="act-row">
-                        <button type="button" class="btn-answer-mode-toggle act-toggle" onclick="toggleAnswerMode()" title="改用打字作答"><i class="fa-solid fa-keyboard"></i><span class="lbl-answer-mode-toggle">改用打字作答</span></button>
-                        <div class="act-main">
-                            <button class="btn-confirm" id="btn-word-shadow-submit-speech-eval" onclick="evaluateUserSpeech()" style="display:none; background:var(--duo-blue) !important; border-bottom-color:var(--duo-blue-shadow) !important;"><i class="fa-solid fa-check"></i> 比對答案</button>
-                            <button type="button" class="btn-confirm answer-submit-btn" onclick="submitTypedAnswer()"><i class="fa-solid fa-check"></i> 送出答案</button>
-                        </div>
-                        <div class="act-next">
-                            <button class="btn-nav-next" id="btn-word-shadow-next" onclick="nextWordQuestion()">下一題 <i class="fa-solid fa-arrow-right"></i></button>
-                            <button class="btn-finish-challenge" id="btn-finish-word-shadow" onclick="finishCurrentChallenge()"><i class="fa-solid fa-trophy"></i> 完成結算</button>
+                <!-- 答題框：文字輸入框 / 語音輸入框 / 辨識結果 都在同一個位置 -->
+                <div class="ans-row result-empty" id="ans-row-word-shadow">
+                    <div class="answer-typing-box" id="answer-typing-box-word-shadow">
+                        <input type="text" id="input-answer-typed-word-shadow" class="vocab-input answer-typing-input" placeholder="輸入答案..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" onkeydown="if (event.key === 'Enter' && !event.isComposing) { event.preventDefault(); submitTypedAnswer(); }">
+                    </div>
+                    <div class="voice-hint-box">點右邊的 <i class="fa-solid fa-microphone" style="margin: 0 4px;"></i> 開始說話</div>
+                    <div class="result-box is-empty">
+                        <div><span class="rl-label">辨識結果：</span><span id="lbl-word-shadow-recognized-text" style="font-weight: bold; color: #374151;">-</span></div>
+                        <div class="score-badge" id="lbl-word-shadow-score">判定結果：--</div>
+                    </div>
+                    <div class="ans-mic">
+                        <button class="sl-btn btn-mic-reset" id="btn-reset-word-shadow" onclick="forceResetMicrophoneSession()" title="麥克風無聲音？點此重置"><i class="fa-solid fa-rotate"></i></button>
+                        <button class="sl-btn btn-record" id="btn-word-shadow-start-record" onclick="toggleRecording()" title="錄音"><i class="fa-solid fa-microphone sl-ic-idle"></i><i class="fa-solid fa-stop sl-ic-live"></i></button>
+                    </div>
+                </div>
+
+                <!-- 按鈕列：[切換圖示][比對答案 / 送出答案]；作答後整排換成「下一題」 -->
+                <div class="act-row">
+                    <button type="button" class="btn-answer-mode-toggle act-toggle" onclick="toggleAnswerMode()" title="改用打字作答"><i class="fa-solid fa-keyboard"></i><span class="lbl-answer-mode-toggle">改用打字作答</span></button>
+                    <div class="act-main">
+                        <button class="btn-confirm" id="btn-word-shadow-submit-speech-eval" onclick="evaluateUserSpeech()" style="display:none; background:var(--duo-blue) !important; border-bottom-color:var(--duo-blue-shadow) !important;"><i class="fa-solid fa-check"></i> 比對答案</button>
+                        <button type="button" class="btn-confirm answer-submit-btn" onclick="submitTypedAnswer()"><i class="fa-solid fa-check"></i> 送出答案</button>
+                    </div>
+                    <div class="act-next">
+                        <button class="btn-nav-next" id="btn-word-shadow-next" onclick="nextWordQuestion()">下一題 <i class="fa-solid fa-arrow-right"></i></button>
+                        <button class="btn-finish-challenge" id="btn-finish-word-shadow" onclick="finishCurrentChallenge()"><i class="fa-solid fa-trophy"></i> 完成結算</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 步驟 6-F：通用單字選擇題畫面 -->
+            <div id="step-quiz-word-choice" class="step-page shadow-layout wc-layout">
+                <div class="challenge-top-bar">
+                    <div class="lbl-word-choice-title" id="lbl-word-choice-title">單字選擇</div>
+                    <div class="gear-menu-container">
+                        <button class="btn-gear" onclick="toggleGearDropdown('gear-dropdown-word-choice')"><i class="fa-solid fa-gear"></i></button>
+                        <div class="gear-dropdown" id="gear-dropdown-word-choice">
+                            <button class="gear-dropdown-item" onclick="toggleGearDropdown('gear-dropdown-word-choice')"><i class="fa-solid fa-play"></i> 繼續挑戰</button>
+                            <button class="gear-dropdown-item quit-item" onclick="promptQuitChallenge()"><i class="fa-solid fa-right-from-bracket"></i> 離開挑戰</button>
                         </div>
                     </div>
                 </div>
 
-                <!-- 步驟 6-F：通用單字選擇題畫面 -->
-                <div id="step-quiz-word-choice" class="step-page shadow-layout wc-layout">
-                    <div class="challenge-top-bar">
-                        <div class="lbl-word-choice-title" id="lbl-word-choice-title">單字選擇</div>
-                        <div class="gear-menu-container">
-                            <button class="btn-gear" onclick="toggleGearDropdown('gear-dropdown-word-choice')"><i class="fa-solid fa-gear"></i></button>
-                            <div class="gear-dropdown" id="gear-dropdown-word-choice">
-                                <button class="gear-dropdown-item" onclick="toggleGearDropdown('gear-dropdown-word-choice')"><i class="fa-solid fa-play"></i> 繼續挑戰</button>
-                                <button class="gear-dropdown-item quit-item" onclick="promptQuitChallenge()"><i class="fa-solid fa-right-from-bracket"></i> 離開挑戰</button>
-                            </div>
-                        </div>
-                    </div>
+                <div class="timer-text-badge" id="lbl-timer-word-choice">⏱ 05:00</div>
+                <div class="timer-progress-wrapper" id="bar-wrapper-word-choice">
+                    <div class="timer-progress-bar" id="bar-progress-word-choice"></div>
+                </div>
 
-                    <div class="timer-text-badge" id="lbl-timer-word-choice">⏱ 05:00</div>
-                    <div class="timer-progress-wrapper" id="bar-wrapper-word-choice">
-                        <div class="timer-progress-bar" id="bar-progress-word-choice"></div>
-                    </div>
-
-                    <!-- 題目卡 -->
-                    <div class="sl-card">
-                        <div id="box-word-audio-player" class="wc-listen-box">
+                <!-- 題目卡 -->
+                <div class="sl-card">
+                    <div id="box-word-audio-player" class="wc-listen-box">
                         <button class="sl-listen-btn btn-listen" id="btn-word-choice-play" onclick="playWordAudio('press')" title="聽發音"><i class="fa-solid fa-volume-high"></i></button>
-                        </div>
-                        <span class="sl-progress-chip" id="lbl-word-choice-progress">0 / 0</span>
-                        <div class="sl-slot-target sl-word">
-                            <div class="target-text" id="lbl-word-choice-text"></div>
-                        </div>
-                        <div class="sl-slot-sub">
-                            <div id="lbl-word-choice-sub"></div>
-                        </div>
                     </div>
-
-                    <div class="wc-instruction" id="lbl-word-choice-instruction"></div>
-
-                    <div class="wc-area">
-                        <div class="wc-zone">
-                            <div class="vocab-choice-list" id="container-word-choices"></div>
-                            <div id="area-word-choice-type" style="display: none;">
-                                <input type="text" id="input-word-choice-typed" class="vocab-input" placeholder="輸入答案..." autocomplete="off" autocorrect="off" autocapitalize="none">
-                            </div>
-                        </div>
-                        <div class="result-box is-empty"><div class="score-badge" id="lbl-word-choice-score">判定結果：--</div></div>
+                    <span class="sl-progress-chip" id="lbl-word-choice-progress">0 / 0</span>
+                    <div class="sl-slot-target sl-word">
+                        <div class="target-text" id="lbl-word-choice-text"></div>
                     </div>
-
-                    <div class="act-row">
-                        <div class="act-main">
-                            <button class="btn-confirm" id="btn-submit-word-choice-typed" onclick="submitWordChoiceTypedAnswer()" style="display: none;"><i class="fa-solid fa-check"></i> 檢查答案</button>
-                        </div>
-                        <div class="act-next">
-                            <button class="btn-nav-next btn-word-choice-next" id="btn-word-choice-next" onclick="nextWordQuestion()">下一題 <i class="fa-solid fa-arrow-right"></i></button>
-                            <button class="btn-finish-challenge" id="btn-finish-word-choice" onclick="finishCurrentChallenge()"><i class="fa-solid fa-trophy"></i> 完成結算</button>
-                        </div>
-                    </div>
-                </div>
-                <!-- ===== LADDER:START ===== 單字列表頁（進入單字跟讀關卡前） -->
-                <div id="step-word-list" class="step-page">
-                    <div class="ld-list-head">
-                        <button class="ld-back-btn" onclick="ladderBackFromList()" title="返回"><i class="fa-solid fa-chevron-left"></i></button>
-                        <div style="flex: 1; min-width: 0;">
-                            <div class="ld-list-title" id="ld-list-title">單字列表</div>
-                            <div class="ld-list-sub" id="ld-list-sub"></div>
-                        </div>
-                    </div>
-                    <div class="ld-word-list" id="ld-word-list"></div>
-                    <div class="ld-list-bar">
-                        <button class="ld-cards-btn" onclick="ladderOpenFlashcards()" title="字卡" aria-label="字卡"><span class="ld-cards-icon">A</span></button>
-                        <button class="ld-start-btn" onclick="ladderStartFromList()">開始挑戰</button>
+                    <div class="sl-slot-sub">
+                        <div id="lbl-word-choice-sub"></div>
                     </div>
                 </div>
 
-                <!-- 熱身 / 教學卡頁面 -->
-                <div id="step-quiz-ld-card" class="step-page shadow-layout">
-                    <div class="challenge-top-bar">
-                        <div class="lbl-quiz-info" id="ld-card-title">熱身：先看一遍</div>
-                        <button class="ld-skip-btn" id="ld-card-skip" onclick="ladderCardSkip()">跳過熱身</button>
+                <div class="wc-instruction" id="lbl-word-choice-instruction"></div>
+
+                <div class="wc-area">
+                    <div class="wc-zone">
+                        <div class="vocab-choice-list" id="container-word-choices"></div>
+                        <div id="area-word-choice-type" style="display: none;">
+                            <input type="text" id="input-word-choice-typed" class="vocab-input" placeholder="輸入答案..." autocomplete="off" autocorrect="off" autocapitalize="none">
+                        </div>
                     </div>
-                    <div class="sl-card" style="margin-top: 8px;">
-                        <button class="sl-listen-btn btn-listen" onclick="ladderCardPlay()" title="聽發音"><i class="fa-solid fa-volume-high"></i></button>
-                        <span class="sl-progress-chip" id="ld-card-progress">1 / 1</span>
-                        <div class="sl-slot-target sl-word"><div class="target-text" id="ld-card-text"></div></div>
-                        <div class="sl-slot-sub"><div id="ld-card-sub" style="margin: 0; font-size: 1.05rem; font-weight: 800; color: #0284c7;"></div></div>
-                        <div class="sl-slot-trans sl-word"><div class="translation-text" id="ld-card-trans"></div></div>
+                    <div class="result-box is-empty"><div class="score-badge" id="lbl-word-choice-score">判定結果：--</div></div>
+                </div>
+
+                <div class="act-row">
+                    <div class="act-main">
+                        <button class="btn-confirm" id="btn-submit-word-choice-typed" onclick="submitWordChoiceTypedAnswer()" style="display: none;"><i class="fa-solid fa-check"></i> 檢查答案</button>
                     </div>
-                    <div class="ld-card-actions">
-                        <button class="btn-3d btn-3d-secondary" id="ld-card-prev" onclick="ladderCardMove(-1)"><i class="fa-solid fa-arrow-left"></i> 上一張</button>
-                        <button class="btn-3d btn-3d-primary" id="ld-card-next" onclick="ladderCardMove(1)">下一張</button>
+                    <div class="act-next">
+                        <button class="btn-nav-next btn-word-choice-next" id="btn-word-choice-next" onclick="nextWordQuestion()">下一題 <i class="fa-solid fa-arrow-right"></i></button>
+                        <button class="btn-finish-challenge" id="btn-finish-word-choice" onclick="finishCurrentChallenge()"><i class="fa-solid fa-trophy"></i> 完成結算</button>
                     </div>
                 </div>
-                <!-- ===== LADDER:END ===== -->
             </div>
 
-            <!-- 視圖 B：會員中心與排行榜大視圖 -->
-            <div id="profile-view" class="hidden" style="text-align: left; flex: 1; overflow-y: auto; padding-bottom: 80px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px;">
-                    <button class="btn-3d btn-3d-secondary" onclick="closeProfileView()" style="padding: 7px 12px; font-size: 0.85rem;">
-                        <i class="fa-solid fa-arrow-left"></i> 返回地圖
+            <!-- ===== LADDER:START ===== 單字列表頁（進入單字跟讀關卡前） -->
+            <div id="step-word-list" class="step-page">
+                <div class="ld-list-head">
+                    <button class="ld-back-btn" onclick="ladderBackFromList()" title="返回"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div style="flex: 1; min-width: 0;">
+                        <div class="ld-list-title" id="ld-list-title">單字列表</div>
+                        <div class="ld-list-sub" id="ld-list-sub"></div>
+                    </div>
+                </div>
+                <div class="ld-word-list" id="ld-word-list"></div>
+                <div class="ld-list-bar">
+                    <button class="ld-cards-btn" onclick="ladderOpenFlashcards()" title="字卡" aria-label="字卡"><span class="ld-cards-icon">A</span></button>
+                    <button class="ld-start-btn" onclick="ladderStartFromList()">開始挑戰</button>
+                </div>
+            </div>
+
+            <!-- 熱身 / 教學卡頁面 -->
+            <div id="step-quiz-ld-card" class="step-page shadow-layout">
+                <div class="challenge-top-bar">
+                    <div class="lbl-quiz-info" id="ld-card-title">熱身：先看一遍</div>
+                    <button class="ld-skip-btn" id="ld-card-skip" onclick="ladderCardSkip()">跳過熱身</button>
+                </div>
+                <div class="sl-card" style="margin-top: 8px;">
+                    <button class="sl-listen-btn btn-listen" onclick="ladderCardPlay()" title="聽發音"><i class="fa-solid fa-volume-high"></i></button>
+                    <span class="sl-progress-chip" id="ld-card-progress">1 / 1</span>
+                    <div class="sl-slot-target sl-word"><div class="target-text" id="ld-card-text"></div></div>
+                    <div class="sl-slot-sub"><div id="ld-card-sub" style="margin: 0; font-size: 1.05rem; font-weight: 800; color: #0284c7;"></div></div>
+                    <div class="sl-slot-trans sl-word"><div class="translation-text" id="ld-card-trans"></div></div>
+                </div>
+                <div class="ld-card-actions">
+                    <button class="btn-3d btn-3d-secondary" id="ld-card-prev" onclick="ladderCardMove(-1)"><i class="fa-solid fa-arrow-left"></i> 上一張</button>
+                    <button class="btn-3d btn-3d-primary" id="ld-card-next" onclick="ladderCardMove(1)">下一張</button>
+                </div>
+            </div>
+            <!-- ===== LADDER:END ===== -->
+        </div>
+
+        <!-- 視圖 B：會員中心與排行榜大視圖 -->
+        <div id="profile-view" class="hidden" style="text-align: left; flex: 1; overflow-y: auto; padding-bottom: 80px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px;">
+                <button class="btn-3d btn-3d-secondary" onclick="closeProfileView()" style="padding: 7px 12px; font-size: 0.85rem;">
+                    <i class="fa-solid fa-arrow-left"></i> 返回地圖
+                </button>
+                <div style="display: flex; gap: 6px;">
+                    <button class="nav-pill-btn active" id="btn-nav-leaderboard" onclick="switchProfileTab('leaderboard')">
+                        <i class="fa-solid fa-trophy"></i> 排行榜
                     </button>
-                    <div style="display: flex; gap: 6px;">
-                        <button class="nav-pill-btn active" id="btn-nav-leaderboard" onclick="switchProfileTab('leaderboard')">
-                            <i class="fa-solid fa-trophy"></i> 排行榜
-                        </button>
-                        <button class="nav-pill-btn" id="btn-nav-myaccount" onclick="switchProfileTab('myaccount')">
-                            <i class="fa-solid fa-id-card"></i> 我的帳號
-                        </button>
-                    </div>
-                </div>
-
-                <div id="sub-page-leaderboard" class="profile-container-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                        <h3 style="margin: 0; color: #1e293b; font-size: 1.15rem; font-weight: 800;">
-                            <i class="fa-solid fa-trophy" style="color: var(--duo-gold);"></i> 學習排行榜
-                        </h3>
-                        <button id="btn-open-add-friend" class="btn-3d btn-3d-primary" onclick="openModal('modal-add-friend')" style="display: none; padding: 6px 10px; font-size: 0.8rem;">
-                            <i class="fa-solid fa-user-plus"></i> 加好友
-                        </button>
-                    </div>
-
-                    <div class="tab-segmented">
-                        <button class="tab-segmented-item" id="tab-rank-friends" onclick="switchRankSubTab('friends')">好友榜</button>
-                        <button class="tab-segmented-item active" id="tab-rank-global" onclick="switchRankSubTab('global')">全球總榜</button>
-                    </div>
-                    <div id="leaderboard-list-container" style="display: flex; flex-direction: column; gap: 5px;">
-                        <div style="text-align: center; color: #94a3b8; padding: 20px 0;">載入排行榜中...</div>
-                    </div>
-                </div>
-
-                <div id="sub-page-myaccount" class="profile-container-card hidden">
-                    <div style="text-align: center; border-bottom: 1.5px dashed #e2e8f0; padding-bottom: 14px; margin-bottom: 14px;">
-                        <img id="myaccount-avatar" src="https://lh3.googleusercontent.com/a/default-user" class="profile-avatar-large" alt="User Avatar">
-                        <h3 style="margin: 0; color: #1e293b; font-size: 1.2rem;">
-                            <span id="myaccount-nickname">學生</span>
-                            <button onclick="openModal('modal-edit-nickname')" style="border:none; background:none; color:var(--duo-blue); cursor:pointer; font-size:0.95rem;"><i class="fa-solid fa-pen-to-square"></i></button>
-                        </h3>
-                        <p style="font-size: 0.85rem; color: #64748b; margin: 4px 0 0 0;" id="myaccount-email">email@example.com</p>
-                    </div>
-
-                    <div style="margin-bottom: 16px; background: #f8fafc; padding: 12px; border-radius: 14px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 10px;">
-                        <div>
-                            <div style="font-size: 0.9rem; font-weight: 800; color: #1e293b; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
-                                <i class="fa-solid fa-earth-americas" style="color: var(--duo-green);"></i> 顯示母語設定
-                            </div>
-                            <select id="select-account-language" onchange="updateAccountNativeLang(this.value)" style="margin: 0;">
-                                <option value="zh">繁體中文</option>
-                                <option value="en">English</option>
-                                <option value="ja">日本語</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <div style="font-size: 0.9rem; font-weight: 800; color: #1e293b; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
-                                <i class="fa-solid fa-language" style="color: var(--duo-blue);"></i> 當前學習語言
-                            </div>
-                            <select id="select-account-learn-language" onchange="updateAccountLearnCategory(this.value)" style="margin: 0;">
-                                <option value="korean">🇰🇷 韓文</option>
-                                <option value="japanese">🇯🇵 日文</option>
-                                <option value="english">🇺🇸 英文</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div style="margin-bottom: 16px;">
-                        <div style="font-size: 0.9rem; font-weight: 800; color: #1e293b; margin-bottom: 8px;">已開通課程與到期日：</div>
-                        <div id="myaccount-memberships-list">
-                            <span class="course-pill">載入中...</span>
-                        </div>
-                    </div>
-
-                    <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; font-weight: bold; color: #475569; margin-bottom: 20px;">
-                        <div style="display: flex; justify-content: space-between;">
-                            <span>金幣：</span>
-                            <span style="color: var(--duo-gold); font-weight: 900;"><i class="fa-solid fa-circle-dollar-to-slot"></i> <span id="myaccount-coins">0</span></span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between;">
-                            <span>累積經驗 (XP)：</span>
-                            <span style="color: var(--duo-purple); font-weight: 900;"><i class="fa-solid fa-bolt-lightning"></i> <span id="myaccount-xp">0</span></span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between;">
-                            <span>累計專注時長：</span>
-                            <span style="color: var(--duo-blue); font-weight: 900;"><i class="fa-solid fa-stopwatch"></i> <span id="myaccount-focus-text">0秒</span></span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between;">
-                            <span>連續簽到：</span>
-                            <span style="color: var(--duo-fire-red); font-weight: 900;"><i class="fa-solid fa-fire"></i> <span id="myaccount-streak">1</span> 天</span>
-                        </div>
-                    </div>
-
-                    <button class="btn-3d" onclick="handleLogout()" style="width: 100%; padding: 12px; background: var(--duo-fire-red); color: white; box-shadow: 0 4px 0 #dc2626; font-size: 1rem;">
-                        <i class="fa-solid fa-arrow-right-from-bracket"></i> 登出系統
+                    <button class="nav-pill-btn" id="btn-nav-myaccount" onclick="switchProfileTab('myaccount')">
+                        <i class="fa-solid fa-id-card"></i> 我的帳號
                     </button>
                 </div>
             </div>
 
-            <!-- 下方固定區塊 -->
-            <div class="bottom-fixed-bar-wrapper" id="app-bottom-bar" style="display: none;">
-                <div class="bottom-fixed-bar">
-                    <div class="bottom-nav-item flashcard-btn" data-preload-feature="flashcard" onclick="openFlashcardStagePicker()">
-                        <i class="fa-solid fa-clone"></i>
-                        <span>單字卡</span>
-                    </div>
-                    <div class="bottom-nav-item grammar-btn" id="btn-bottom-grammar" data-preload-feature="grammar" onclick="triggerBottomGrammarAction()">
-                        <i class="fa-solid fa-book-open-reader"></i>
-                        <span id="lbl-bottom-grammar">關卡任務</span>
-                    </div>
-                    <div class="bottom-nav-item guide-btn" onclick="openGuideModesModal()">
-                        <i class="fa-solid fa-circle-question"></i>
-                        <span>挑戰介紹</span>
-                    </div>
-                    <div class="bottom-nav-item map-btn" onclick="goToStep('step-level')">
-                        <i class="fa-solid fa-map-location-dot" style="color: var(--duo-blue);"></i>
-                        <span>課程地圖</span>
-                    </div>
+            <div id="sub-page-leaderboard" class="profile-container-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <h3 style="margin: 0; color: #1e293b; font-size: 1.15rem; font-weight: 800;">
+                        <i class="fa-solid fa-trophy" style="color: var(--duo-gold);"></i> 學習排行榜
+                    </h3>
+                    <button id="btn-open-add-friend" class="btn-3d btn-3d-primary" onclick="openModal('modal-add-friend')" style="display: none; padding: 6px 10px; font-size: 0.8rem;">
+                        <i class="fa-solid fa-user-plus"></i> 加好友
+                    </button>
+                </div>
+
+                <div class="tab-segmented">
+                    <button class="tab-segmented-item" id="tab-rank-friends" onclick="switchRankSubTab('friends')">好友榜</button>
+                    <button class="tab-segmented-item active" id="tab-rank-global" onclick="switchRankSubTab('global')">全球總榜</button>
+                </div>
+                <div id="leaderboard-list-container" style="display: flex; flex-direction: column; gap: 5px;">
+                    <div style="text-align: center; color: #94a3b8; padding: 20px 0;">載入排行榜中...</div>
                 </div>
             </div>
 
-        </div> <!-- shadowing-card 結束 -->
-<!-- 核心邏輯腳本開始 -->
-<!-- 首屏腳本：只載入地圖/帳號/進度需要的部分；學習模式由 js/core/01-performance.js 延遲載入 -->
-    <!-- Firebase SDK (Compat Version 9.23.0) -->
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-    <script src="js/firebase-config.js"></script>
+            <div id="sub-page-myaccount" class="profile-container-card hidden">
+                <div style="text-align: center; border-bottom: 1.5px dashed #e2e8f0; padding-bottom: 14px; margin-bottom: 14px;">
+                    <img id="myaccount-avatar" src="https://lh3.googleusercontent.com/a/default-user" class="profile-avatar-large" alt="User Avatar">
+                    <h3 style="margin: 0; color: #1e293b; font-size: 1.2rem;">
+                        <span id="myaccount-nickname">學生</span>
+                        <button onclick="openModal('modal-edit-nickname')" style="border:none; background:none; color:var(--duo-blue); cursor:pointer; font-size:0.95rem;"><i class="fa-solid fa-pen-to-square"></i></button>
+                    </h3>
+                    <p style="font-size: 0.85rem; color: #64748b; margin: 4px 0 0 0;" id="myaccount-email">email@example.com</p>
+                </div>
 
-    <script src="js/core/00-state-config.js"></script>
-    <script src="js/core/01-performance.js"></script>
-    <script src="js/core/02-utils.js"></script>
-    <script src="js/services/api-data.js"></script>
-    <script src="js/features/progress-rewards.js"></script>
-    <script src="js/features/roadmap-navigation.js"></script>
-    <script src="js/features/profile-leaderboard.js"></script>
-    <script src="js/features/settlement.js"></script>
-    <script src="js/app/challenge-flow.js"></script>
-    <script src="js/app/bootstrap-idle.js"></script>
-    <script src="js/services/auth-account.js"></script>
+                <div style="margin-bottom: 16px; background: #f8fafc; padding: 12px; border-radius: 14px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 10px;">
+                    <div>
+                        <div style="font-size: 0.9rem; font-weight: 800; color: #1e293b; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+                            <i class="fa-solid fa-earth-americas" style="color: var(--duo-green);"></i> 顯示母語設定
+                        </div>
+                        <select id="select-account-language" onchange="updateAccountNativeLang(this.value)" style="margin: 0;">
+                            <option value="zh">繁體中文</option>
+                            <option value="en">English</option>
+                            <option value="ja">日本語</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <div style="font-size: 0.9rem; font-weight: 800; color: #1e293b; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+                            <i class="fa-solid fa-language" style="color: var(--duo-blue);"></i> 當前學習語言
+                        </div>
+                        <select id="select-account-learn-language" onchange="updateAccountLearnCategory(this.value)" style="margin: 0;">
+                            <option value="korean">🇰🇷 韓文</option>
+                            <option value="japanese">🇯🇵 日文</option>
+                            <option value="english">🇺🇸 英文</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <div style="font-size: 0.9rem; font-weight: 800; color: #1e293b; margin-bottom: 8px;">已開通課程與到期日：</div>
+                    <div id="myaccount-memberships-list">
+                        <span class="course-pill">載入中...</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; font-weight: bold; color: #475569; margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>金幣：</span>
+                        <span style="color: var(--duo-gold); font-weight: 900;"><i class="fa-solid fa-circle-dollar-to-slot"></i> <span id="myaccount-coins">0</span></span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>累積經驗 (XP)：</span>
+                        <span style="color: var(--duo-purple); font-weight: 900;"><i class="fa-solid fa-bolt-lightning"></i> <span id="myaccount-xp">0</span></span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>累計專注時長：</span>
+                        <span style="color: var(--duo-blue); font-weight: 900;"><i class="fa-solid fa-stopwatch"></i> <span id="myaccount-focus-text">0秒</span></span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>連續簽到：</span>
+                        <span style="color: var(--duo-fire-red); font-weight: 900;"><i class="fa-solid fa-fire"></i> <span id="myaccount-streak">1</span> 天</span>
+                    </div>
+                </div>
+
+                <button class="btn-3d" onclick="handleLogout()" style="width: 100%; padding: 12px; background: var(--duo-fire-red); color: white; box-shadow: 0 4px 0 #dc2626; font-size: 1rem;">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> 登出系統
+                </button>
+            </div>
+        </div>
+
+        <!-- 下方固定區塊 -->
+        <div class="bottom-fixed-bar-wrapper" id="app-bottom-bar" style="display: none;">
+            <div class="bottom-fixed-bar">
+                <div class="bottom-nav-item flashcard-btn" onclick="openFlashcardStagePicker()">
+                    <i class="fa-solid fa-clone"></i>
+                    <span>單字卡</span>
+                </div>
+                <div class="bottom-nav-item grammar-btn" id="btn-bottom-grammar" onclick="triggerBottomGrammarAction()">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                    <span id="lbl-bottom-grammar">關卡任務</span>
+                </div>
+                <div class="bottom-nav-item guide-btn" onclick="openGuideModesModal()">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>挑戰介紹</span>
+                </div>
+                <div class="bottom-nav-item map-btn" onclick="goToStep('step-level')">
+                    <i class="fa-solid fa-map-location-dot" style="color: var(--duo-blue);"></i>
+                    <span>課程地圖</span>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- shadowing-card 結束 -->
 </body>
 </html>
