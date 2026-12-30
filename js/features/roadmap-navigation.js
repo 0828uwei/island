@@ -425,7 +425,6 @@
         function openModal(modalId) {
             const modal = byId(modalId);
             if (!modal) return;
-            if (modalId === 'modal-heart-help' && !(typeof currentUser !== 'undefined' && currentUser && window.currentUserData)) return;
             setClass(modal, 'hidden', false);
             setClass(modal, 'show', true);
         }
@@ -541,16 +540,9 @@
             const fragment = document.createDocumentFragment();
             levels.forEach(item => {
                 const btn = document.createElement('button');
-                const isUnlocked = userUnlocked.includes(item.code.toUpperCase());
-                if (isUnlocked) {
-                    btn.className = 'btn-option';
-                    btn.innerText = item.title;
-                    btn.onclick = () => selectLevel(item.code, item.title);
-                } else {
-                    btn.className = 'btn-option locked';
-                    btn.innerHTML = `<i class="fa-solid fa-lock"></i> ${item.title}`;
-                    btn.onclick = () => alert(`「${item.title}」未開通！\n請聯繫管理員購買該程度課程。`);
-                }
+                btn.className = 'btn-option';
+                btn.innerText = item.title;
+                btn.onclick = () => selectLevel(item.code, item.title);
                 fragment.appendChild(btn);
             });
             container.replaceChildren(fragment);
@@ -578,4 +570,3 @@
                 }
             }).observe(container);
         })();
-
