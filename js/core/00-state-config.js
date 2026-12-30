@@ -12,8 +12,26 @@
                 english: ""
             };
 
-            let currentUser = null;
-            window.currentUserData = null;
+            let currentUser = { uid: 'guest', email: '' };
+            window.currentUserData = {
+                displayName: '訪客',
+                email: '',
+                xp: 0,
+                coins: 100,
+                coinEconomyV2: 1,
+                skillV2: 1,
+                skillScore: 100,
+                hearts: 3,
+                heartUpdatedAt: Date.now(),
+                streakDays: 1,
+                focusSeconds: 0,
+                focusHours: 0,
+                unlockedLevels: ['0A', '1A', '1B', '2A', '2B', '3A', '3B', '4A', 'JLPT/TOPIK'],
+                memberships: [],
+                completedLessons: [],
+                friends: [],
+                modeScores: {}
+            };
 
             let currentConfig = {
                 mode: 'shadow',
@@ -206,4 +224,3 @@
                 "🎯 再接再勵！",
                 "差一點點！"
             ];
-
