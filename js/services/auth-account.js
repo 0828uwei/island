@@ -1,5 +1,5 @@
 /*
- * auth-account.js — 登入、白名單驗證、帳號資料同步（首屏最後載入）
+ * auth-account.js — 登入、帳號資料同步（首屏最後載入）
  * 依賴 index.html 先載入 Firebase SDK 與 js/firebase-config.js 提供的 auth/db/ProgressModel。
  */
 
@@ -7,40 +7,32 @@ let __renderUserInfoSignature = '';
 
 async function verifyAndSyncUser(user, isInteractive = false) {
             try {
-                const gasResult = await requestGAS(AUTH_WHITELIST_API, '', `email=${encodeURIComponent(user.email)}`);
-                if (!gasResult || gasResult.status !== "success") {
-                    if (isInteractive) hideIslandLoading();
-                    alert("您不在系統白名單內或帳號已被停權！\n請聯繫管理員開通。");
-                    await auth.signOut();
-                    return;
-                }
-
-                let rawLevels = gasResult.allowedLevels || [];
-                if (!Array.isArray(rawLevels)) rawLevels = [String(rawLevels)];
-                let unlockedLevels = rawLevels.map(l => String(l).trim().toUpperCase()).filter(Boolean);
-
-                if (gasResult.memberships && Array.isArray(gasResult.memberships)) {
-                    gasResult.memberships.forEach(m => {
-                        if (m.courseId && !unlockedLevels.includes(m.courseId.toUpperCase())) {
-                            unlockedLevels.push(m.courseId.toUpperCase());
+                // 已移除白名單 GAS 驗證：所有已登入使用者皆視為可正常遊玩
+                const defaultLevels = ['0A', '1A', '1B', '2A', '2B'];
+                const cachedRaw = localStorage.getItem('cached_unlocked_levels');
+                let unlockedLevels = defaultLevels;
+                if (cachedRaw) {
+                    try {
+                        const parsed = JSON.parse(cachedRaw);
+                        if (Array.isArray(parsed) && parsed.length > 0) {
+                            unlockedLevels = parsed.map(l => String(l).trim().toUpperCase()).filter(Boolean);
                         }
-                    });
+                    } catch (_) {}
                 }
-                if (unlockedLevels.length === 0) unlockedLevels = ['0A'];
                 localStorage.setItem('cached_unlocked_levels', JSON.stringify(unlockedLevels));
 
                 const memberships = unlockedLevels.map(lvl => ({
                     courseId: lvl,
-                    expireDate: gasResult.expireAt || "2027-12-31",
+                    expireDate: "2099-12-31",
                     status: "active"
                 }));
 
                 const firestoreData = await ProgressModel.loadProgress(user.uid);
                 if (!firestoreData) {
                     window.tempMemberInfo = {
-                        realName: gasResult.realName || "",
-                        nickname: gasResult.nickname || "",
-                        role: gasResult.role || "student",
+                        realName: user.displayName || "",
+                        nickname: user.displayName || "",
+                        role: "student",
                         status: "active"
                     };
                     window.tempMemberships = memberships;
@@ -52,23 +44,25 @@ async function verifyAndSyncUser(user, isInteractive = false) {
                 } else {
                     window.currentUserData = firestoreData;
                     if (typeof ensureCoinEconomyMigration === 'function') ensureCoinEconomyMigration();
-                    window.currentUserData.realName = gasResult.realName || firestoreData.realName || "-";
-                    window.currentUserData.role = gasResult.role || firestoreData.role || "Student";
+                    window.currentUserData.realName = firestoreData.realName || user.displayName || "-";
+                    window.currentUserData.role = firestoreData.role || "Student";
                     window.currentUserData.status = "開通中";
-                    window.currentUserData.memberships = memberships;
-                    window.currentUserData.unlockedLevels = unlockedLevels;
+                    window.currentUserData.memberships = firestoreData.memberships?.length ? firestoreData.memberships : memberships;
+                    window.currentUserData.unlockedLevels = firestoreData.unlockedLevels?.length ? firestoreData.unlockedLevels : unlockedLevels;
                     if (user.photoURL && window.currentUserData.photoURL !== user.photoURL) {
                         window.currentUserData.photoURL = user.photoURL;
                         ProgressModel.saveProgress(user.uid, { photoURL: user.photoURL }).catch(() => {});
                     }
-                    
+
                     if (!Array.isArray(window.currentUserData.completedLessons)) window.currentUserData.completedLessons = [];
                     if (!Array.isArray(window.currentUserData.friends)) window.currentUserData.friends = [];
                     if (!window.currentUserData.modeScores) window.currentUserData.modeScores = {};
 
                     if (window.currentUserData.learnCategory) setLearnCategory(window.currentUserData.learnCategory);
                     if (window.currentUserData.nativeLanguage) setUserLang(window.currentUserData.nativeLanguage);
-                    if (!unlockedLevels.includes(currentConfig.level)) currentConfig.level = unlockedLevels[0];
+                    if (!window.currentUserData.unlockedLevels.includes(currentConfig.level)) {
+                        currentConfig.level = window.currentUserData.unlockedLevels[0];
+                    }
                     __renderUserInfoSignature = '';
                     bumpRoadmapVersion();
 
@@ -89,8 +83,8 @@ async function verifyAndSyncUser(user, isInteractive = false) {
                 }
             } catch (err) {
                 if (isInteractive) hideIslandLoading();
-                console.error("驗證失敗:", err);
-                alert("伺服器連線驗證失敗：" + err.message);
+                console.error("同步帳號資料失敗:", err);
+                alert("伺服器連線失敗：" + err.message);
                 await auth.signOut();
             }
         }
@@ -195,7 +189,7 @@ async function verifyAndSyncUser(user, isInteractive = false) {
                     checkInHistory: [],
                     focusSeconds: 0,
                     focusHours: 0.0,
-                    unlockedLevels: window.tempUnlockedLevels || ['0A'],
+                    unlockedLevels: window.tempUnlockedLevels || ['0A', '1A', '1B', '2A', '2B'],
                     memberships: window.tempMemberships || [],
                     lastNicknameUpdatedAt: 0,
                     unitProgress: {},
@@ -323,7 +317,7 @@ async function verifyAndSyncUser(user, isInteractive = false) {
             updateCoinDisplay();
             updateDailyTaskBadge();
             byId('lbl-user-level').innerText = currentConfig.level || "1A";
-            
+
             const dashDays = byId('dash-streak-days');
             const dashFocus = byId('dash-focus-hours');
             if (dashDays) dashDays.innerText = streakDays;
@@ -403,14 +397,14 @@ async function verifyAndSyncUser(user, isInteractive = false) {
         const btnCancelNickname = byId('btn-cancel-nickname');
         if (btnCancelNickname) btnCancelNickname.onclick = () => closeModal('modal-edit-nickname');
 
-byId('btn-google-login').onclick = async () => {
+        byId('btn-google-login').onclick = async () => {
             const provider = new firebase.auth.GoogleAuthProvider();
             provider.setCustomParameters({ prompt: 'select_account' });
-            try { 
+            try {
                 showIslandLoading("地圖生成中...", 30);
                 const cred = await auth.signInWithPopup(provider);
                 await verifyAndSyncUser(cred.user, true);
-            } catch (err) { 
+            } catch (err) {
                 if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
                     try {
                         await auth.signInWithRedirect(provider);
@@ -421,7 +415,7 @@ byId('btn-google-login').onclick = async () => {
                     }
                 } else {
                     hideIslandLoading();
-                    showLoginError(err.message); 
+                    showLoginError(err.message);
                 }
             }
         };
@@ -436,9 +430,9 @@ byId('btn-google-login').onclick = async () => {
                 if (authMode === 'login') cred = await auth.signInWithEmailAndPassword(email, password);
                 else cred = await auth.createUserWithEmailAndPassword(email, password);
                 await verifyAndSyncUser(cred.user, true);
-            } catch (err) { 
+            } catch (err) {
                 hideIslandLoading();
-                showLoginError(err.message); 
+                showLoginError(err.message);
             }
         };
 
